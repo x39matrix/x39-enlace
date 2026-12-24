@@ -4,22 +4,22 @@
 
 Llamadas, vídeo y mensajes cifrados, un túnel WireGuard propio y una billetera Bitcoin de autocustodia, en una sola app Android y sobre infraestructura propia: sin Google Play Services, sin Firebase, sin SDK de rastreo. Es la app hermana de [X39 Evidencia](https://github.com/x39matrix/x39-android) y lleva dentro el motor de billetera [x39-wallet](https://github.com/x39matrix/x39-wallet). Está pensada para quien necesita hablar y recibir bitcoin sin depender de un intermediario; no promete anonimato en la red ni es un producto auditado (véase «Límites»).
 
-En la tienda aparece todavía como «x39 Comunicaciones» y «x39»; el nombre X39 Enlace llegará con la próxima versión.
+En la tienda aparece todavía como «x39 Comunicaciones»; el nombre X39 Enlace llegará con la próxima versión.
 
 ## Ediciones publicadas
 
-Las dos se distribuyen desde el repositorio F-Droid propio `https://fdroid.x39matrix.org/app/fdroid/repo` (huella del índice y del certificado de firma, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix).
+La edición 46 se distribuye desde el repositorio F-Droid propio `https://fdroid.x39matrix.org/app/fdroid/repo` (huella del índice y del certificado de firma, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix). La edición 45 se retiró de la tienda el 24/12/2026 y ya no se distribuye; sigue en la tabla como referencia para quien la tenga instalada.
 
 | Paquete | Nombre en tienda | Versión | Qué incluye | SHA-256 del APK |
 |---|---|---|---|---|
 | `org.x39matrix.llamadas` | x39 Comunicaciones | 1.0.8 (46) | llamadas, vídeo y mensajes cifrados, túnel, billetera; sin módulos de minería | `34f382f7a5b0d0645281502afd6e9c30af74cf72e84943bb409bc74369ba6225` |
-| `org.x39matrix.llamadas.escritorio` | x39 | 1.0.8-x39 (45) | lo anterior más telemetría de solo lectura del nodo Bitcoin y del pool propios | `02927c51c88a7a94fdd19338459fa916c3f4dd6a01139788a5ced080da8b1b26` |
+| `org.x39matrix.llamadas.escritorio` | x39 (retirada el 24/12/2026) | 1.0.8-x39 (45) | lo anterior más telemetría de solo lectura del nodo Bitcoin y del pool propios | `02927c51c88a7a94fdd19338459fa916c3f4dd6a01139788a5ced080da8b1b26` |
 
 Pruebas de existencia de cada APK, todas verificadas contra nuestro propio nodo Bitcoin Core:
 
 - 46: OpenTimestamps, primer bloque 975174 (09/11/2026), `.ots` junto al APK en el repositorio F-Droid. Sello de tiempo cualificado (RFC 3161, ANF AC Qualified TSA, servicio cualificado conforme al Reglamento eIDAS de la UE) emitido el 10/11/2026, serie `0xC04082135132D07DCC478923CCBEC7`.
-- 45: OpenTimestamps por dos vías: el hash figura en [`SHA256SUMS.txt`](https://fdroid.x39matrix.org/app/SHA256SUMS.txt) sellado el 07/11/2026 (primer bloque 974899) y prueba directa del APK sellada el 09/11/2026 (bloque 975211). Sello cualificado emitido el 10/11/2026, serie `0xC04082135132D07DCC478923CCBEC3`.
-- Los `.tsr`, la cadena de certificados y el acta de cada sello cualificado están en `https://fdroid.x39matrix.org/app/fdroid/sellos/`.
+- 45 (retirada de la tienda el 24/12/2026): OpenTimestamps por dos vías: el hash figura en `SHA256SUMS.txt`, sellado el 07/11/2026 (primer bloque 974899), y prueba directa del APK sellada el 09/11/2026 (bloque 975211). Sello cualificado emitido el 10/11/2026, serie `0xC04082135132D07DCC478923CCBEC3`. Estas pruebas ya no se publican junto a la tienda; se conservan archivadas.
+- El `.tsr`, la cadena de certificados y el acta del sello cualificado de la 46 están en `https://fdroid.x39matrix.org/app/fdroid/sellos/`.
 - Biblioteca nativa de la billetera en el APK 46 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
 - Procedencia del APK 46: sabor `general` (`assembleGeneralRelease`), compilado desde el commit `fdb8ccef` del repositorio de desarrollo (no público) más dos cambios que entonces estaban sin registrar: `sample-app/build.gradle` (sin el sufijo `.lab`) y `sample-app/src/general/java/io/livekit/android/sample/ExtraEscritorio.kt` (sin el panel del pool). Este repositorio los recoge desde el commit «Sabor general: paquete org.x39matrix.llamadas y sin panel del pool»; los commits anteriores no corresponden al APK 46 en esos dos ficheros.
 
@@ -39,7 +39,7 @@ Una huella correcta prueba que el fichero es el publicado; la firma, que lo firm
 
 | Carpeta | Contenido |
 |---|---|
-| `sample-app/` | la app de x39. El sabor `general` es la publicada como «x39 Comunicaciones» (`org.x39matrix.llamadas`): llamadas, mensajes, túnel y billetera, sin panel del pool. El sabor `escritorio` es la publicada como «x39» y añade la telemetría |
+| `sample-app/` | la app de x39. El sabor `general` es la publicada como «x39 Comunicaciones» (`org.x39matrix.llamadas`): llamadas, mensajes, túnel y billetera, sin panel del pool. El sabor `escritorio` es la que se publicó como «x39» hasta el 24/12/2026 y añade la telemetría |
 | `sample-app-common/` | código común heredado del ejemplo de LiveKit, adaptado |
 | `livekit-android-sdk/`, `livekit-android-camerax/`, … | el SDK de LiveKit con los dos cambios descritos arriba |
 | `protocol/` | el protocolo de LiveKit, como submódulo fijado a `v1.50.4` |
@@ -60,7 +60,7 @@ X39_MAINNET=1 ./gradlew --no-daemon -Px39.mainnet=true :sample-app:assembleGener
 X39_MAINNET=1 ./gradlew --no-daemon -Px39.mainnet=true :sample-app:assembleEscritorioRelease  # sabor escritorio; hoy saldría con el código de versión 46, no 45
 ```
 
-La edición 45 publicada se compiló desde un commit anterior del repositorio de desarrollo (no público), cuando el código de versión era 45; con el `sample-app/build.gradle` de hoy (`versionCode 46`, sin valor propio para el sabor `escritorio`), ese sabor saldría como 1.0.8-x39 (46).
+La edición 45 (retirada de la tienda el 24/12/2026) se compiló desde un commit anterior del repositorio de desarrollo (no público), cuando el código de versión era 45; con el `sample-app/build.gradle` de hoy (`versionCode 46`, sin valor propio para el sabor `escritorio`), ese sabor saldría como 1.0.8-x39 (46).
 
 La mensajería usa el módulo `x39-chat`, que todavía no está publicado; hasta que lo esté, la compilación completa requiere ese árbol al lado de este. Es el siguiente repositorio en salir. La firma de las entregas la hace el mantenedor con su propio almacén; los APK sin firmar no se publican.
 
@@ -83,22 +83,22 @@ Apache-2.0, la misma del SDK de LiveKit sobre el que se construye; véanse `LICE
 
 Encrypted calls, video and messaging, a private WireGuard tunnel and a non-custodial Bitcoin wallet in one Android app on self-hosted infrastructure: no Google Play Services, no Firebase, no tracking SDKs. It is the sister app of [X39 Evidencia](https://github.com/x39matrix/x39-android) and embeds the [x39-wallet](https://github.com/x39matrix/x39-wallet) engine. It is meant for people who need to talk and receive bitcoin without an intermediary; it does not promise network anonymity and it has not been audited (see "Limits").
 
-In the store it still appears as "x39 Comunicaciones" and "x39"; the name X39 Enlace arrives with the next version.
+In the store it still appears as "x39 Comunicaciones"; the name X39 Enlace arrives with the next version.
 
 ## Published editions
 
-Both are distributed from our own F-Droid repository `https://fdroid.x39matrix.org/app/fdroid/repo` (index and signing-certificate fingerprint, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix).
+Edition 46 is distributed from our own F-Droid repository `https://fdroid.x39matrix.org/app/fdroid/repo` (index and signing-certificate fingerprint, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix). Edition 45 was withdrawn from the store on 2026-12-24 and is no longer distributed; it stays in the table as a reference for anyone who has it installed.
 
 | Package | Store name | Version | Contents | APK SHA-256 |
 |---|---|---|---|---|
 | `org.x39matrix.llamadas` | x39 Comunicaciones | 1.0.8 (46) | encrypted calls, video and messaging, tunnel, wallet; no mining modules | `34f382f7a5b0d0645281502afd6e9c30af74cf72e84943bb409bc74369ba6225` |
-| `org.x39matrix.llamadas.escritorio` | x39 | 1.0.8-x39 (45) | the above plus read-only telemetry of our own Bitcoin node and pool | `02927c51c88a7a94fdd19338459fa916c3f4dd6a01139788a5ced080da8b1b26` |
+| `org.x39matrix.llamadas.escritorio` | x39 (withdrawn 2026-12-24) | 1.0.8-x39 (45) | the above plus read-only telemetry of our own Bitcoin node and pool | `02927c51c88a7a94fdd19338459fa916c3f4dd6a01139788a5ced080da8b1b26` |
 
 Proofs of existence for each APK, all verified against our own Bitcoin Core node:
 
 - 46: OpenTimestamps, first block 975174 (2026-11-09), `.ots` next to the APK in the F-Droid repository. Qualified time stamp (RFC 3161, ANF AC Qualified TSA, qualified service under the EU eIDAS Regulation) issued 2026-11-10, serial `0xC04082135132D07DCC478923CCBEC7`.
-- 45: OpenTimestamps in two ways: the hash is listed in [`SHA256SUMS.txt`](https://fdroid.x39matrix.org/app/SHA256SUMS.txt) stamped 2026-11-07 (first block 974899), and a direct proof of the APK stamped 2026-11-09 (block 975211). Qualified time stamp issued 2026-11-10, serial `0xC04082135132D07DCC478923CCBEC3`.
-- The `.tsr` files, certificate chains and records of the qualified stamps are at `https://fdroid.x39matrix.org/app/fdroid/sellos/`.
+- 45 (withdrawn from the store on 2026-12-24): OpenTimestamps in two ways: the hash is listed in `SHA256SUMS.txt` stamped 2026-11-07 (first block 974899), and a direct proof of the APK stamped 2026-11-09 (block 975211). Qualified time stamp issued 2026-11-10, serial `0xC04082135132D07DCC478923CCBEC3`. These proofs are no longer published alongside the store; they are kept archived.
+- The `.tsr` file, certificate chain and record of the qualified stamp of edition 46 are at `https://fdroid.x39matrix.org/app/fdroid/sellos/`.
 - Native wallet library in APK 46 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
 - Provenance of APK 46: `general` flavor (`assembleGeneralRelease`), built from commit `fdb8ccef` of the development repository (not public) plus two changes that were not yet committed at the time: `sample-app/build.gradle` (without the `.lab` suffix) and `sample-app/src/general/java/io/livekit/android/sample/ExtraEscritorio.kt` (without the pool panel). This repository includes them from the commit "Sabor general: paquete org.x39matrix.llamadas y sin panel del pool" onward; earlier commits do not match APK 46 in those two files.
 
@@ -118,7 +118,7 @@ A matching hash proves the file is the published one; the signature, that x39's 
 
 | Folder | Contents |
 |---|---|
-| `sample-app/` | the x39 app. The `general` flavor is the one published as "x39 Comunicaciones" (`org.x39matrix.llamadas`): calls, messaging, tunnel and wallet, no pool panel. The `escritorio` flavor is the one published as "x39" and adds telemetry |
+| `sample-app/` | the x39 app. The `general` flavor is the one published as "x39 Comunicaciones" (`org.x39matrix.llamadas`): calls, messaging, tunnel and wallet, no pool panel. The `escritorio` flavor is the one that was published as "x39" until 2026-12-24 and adds telemetry |
 | `sample-app-common/` | shared code inherited from the LiveKit sample, adapted |
 | `livekit-android-sdk/`, `livekit-android-camerax/`, … | LiveKit's SDK with the two changes described above |
 | `protocol/` | LiveKit's protocol, as a submodule pinned to `v1.50.4` |
@@ -139,7 +139,7 @@ X39_MAINNET=1 ./gradlew --no-daemon -Px39.mainnet=true :sample-app:assembleGener
 X39_MAINNET=1 ./gradlew --no-daemon -Px39.mainnet=true :sample-app:assembleEscritorioRelease  # escritorio flavor; today it would get version code 46, not 45
 ```
 
-The published edition 45 was built from an earlier commit of the development repository (not public), when the version code was 45; with today's `sample-app/build.gradle` (`versionCode 46`, with no value of its own for the `escritorio` flavor), that flavor would come out as 1.0.8-x39 (46).
+Edition 45 (withdrawn from the store on 2026-12-24) was built from an earlier commit of the development repository (not public), when the version code was 45; with today's `sample-app/build.gradle` (`versionCode 46`, with no value of its own for the `escritorio` flavor), that flavor would come out as 1.0.8-x39 (46).
 
 Messaging uses the `x39-chat` module, which is not published yet; until it is, a complete build requires that tree next to this one. It is the next repository to be released. Releases are signed by the maintainer with his own keystore; unsigned APKs are never published.
 
