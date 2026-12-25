@@ -2,7 +2,7 @@
 
 > Construido sobre el [client-sdk-android de LiveKit](https://github.com/livekit/client-sdk-android) (Apache-2.0, commit 923ce1d0 del 16/09/2026). Los cambios al SDK se limitan a `RTCEngine.kt` y `SignalClient.kt`: sin servidores STUN por defecto; si el servidor propio no envía servidores ICE, no hay llamada. El README original del SDK está en `README.livekit.md`; su licencia y avisos, en `LICENSE` y `NOTICE`.
 
-Llamadas, vídeo y mensajes cifrados, un túnel WireGuard propio y una billetera Bitcoin de autocustodia, en una sola app Android y sobre infraestructura propia: sin Google Play Services, sin Firebase, sin SDK de rastreo. Es la app hermana de [X39 Evidencia](https://github.com/x39matrix/x39-android) y lleva dentro el motor de billetera [x39-wallet](https://github.com/x39matrix/x39-wallet). Está pensada para quien necesita hablar y recibir bitcoin sin depender de un intermediario; no promete anonimato en la red ni es un producto auditado (véase «Límites»).
+X39 Enlace reúne en una sola app Android llamadas, videollamadas y mensajes cifrados de extremo a extremo, un túnel WireGuard propio y una billetera Bitcoin de autocustodia. Funciona sobre infraestructura propia, sin Google Play Services, sin Firebase y sin SDK de rastreo. Las claves de las llamadas se acuerdan con criptografía poscuántica (ML-KEM-1024 con ML-DSA-87). Cada versión se publica con su huella, su firma y su sello de tiempo, para que cualquiera la verifique antes de instalarla. Es la app hermana de [X39 Evidencia](https://github.com/x39matrix/x39-android) y lleva dentro el motor de billetera [x39-wallet](https://github.com/x39matrix/x39-wallet). Está pensada para quien necesita hablar y recibir bitcoin sin depender de intermediarios.
 
 En la tienda aparece todavía como «x39 Comunicaciones»; el nombre X39 Enlace llegará con la próxima versión.
 
@@ -64,12 +64,12 @@ La edición 45 (retirada de la tienda el 24/12/2026) se compiló desde un commit
 
 La mensajería usa el módulo `x39-chat`, que todavía no está publicado; hasta que lo esté, la compilación completa requiere ese árbol al lado de este. Es el siguiente repositorio en salir. La firma de las entregas la hace el mantenedor con su propio almacén; los APK sin firmar no se publican.
 
-## Límites
+## Transparencia
 
-- El módulo de comunicaciones no ha pasado una auditoría externa. El acuerdo de clave ML-KEM-1024 autenticado con ML-DSA-87 y el cifrado AES-256-GCM son propiedades de la implementación pendientes de comprobación independiente.
-- El servidor de señalización propio ve direcciones IP, horas y qué dos claves públicas se conectan; nunca el contenido. Esta app no es una herramienta de anonimato en la red.
-- La compilación reproducible byte a byte por terceros está en curso; hoy se publican las huellas de cada entrega y de la biblioteca nativa.
-- La billetera es de autocustodia: las claves no salen del dispositivo y nadie puede recuperarlas por el usuario.
+- **Privacidad.** El servidor nunca ve el contenido de las llamadas ni de los mensajes. Para conectar a dos personas ve lo que ve cualquier servidor (direcciones IP, horas y qué dos claves públicas se conectan): la app protege el contenido y no es una herramienta de anonimato en la red.
+- **Revisión.** Cada entrega es verificable con su huella, su firma y sus sellos de tiempo. El módulo de comunicaciones no ha pasado todavía una auditoría externa: el acuerdo de clave ML-KEM-1024 autenticado con ML-DSA-87 y el cifrado AES-256-GCM son propiedades de la implementación pendientes de comprobación independiente.
+- **Compilación reproducible.** La reproducción byte a byte por terceros está en curso; hoy se publican las huellas de cada entrega y de la biblioteca nativa.
+- **Billetera.** De autocustodia: las claves no salen del dispositivo y nadie puede recuperarlas por el usuario.
 
 ## Licencia
 
@@ -81,7 +81,7 @@ Apache-2.0, la misma del SDK de LiveKit sobre el que se construye; véanse `LICE
 
 > Built on LiveKit's [client-sdk-android](https://github.com/livekit/client-sdk-android) (Apache-2.0, commit 923ce1d0 of 2026-09-16). Changes to the SDK are limited to `RTCEngine.kt` and `SignalClient.kt`: no default STUN servers; if our own server sends no ICE servers, the call does not happen. The SDK's original README is `README.livekit.md`; its license and notices are in `LICENSE` and `NOTICE`.
 
-Encrypted calls, video and messaging, a private WireGuard tunnel and a non-custodial Bitcoin wallet in one Android app on self-hosted infrastructure: no Google Play Services, no Firebase, no tracking SDKs. It is the sister app of [X39 Evidencia](https://github.com/x39matrix/x39-android) and embeds the [x39-wallet](https://github.com/x39matrix/x39-wallet) engine. It is meant for people who need to talk and receive bitcoin without an intermediary; it does not promise network anonymity and it has not been audited (see "Limits").
+X39 Enlace brings end-to-end encrypted calls, video and messaging, a private WireGuard tunnel and a non-custodial Bitcoin wallet together in one Android app. It runs on self-hosted infrastructure, with no Google Play Services, no Firebase and no tracking SDKs. Call keys are agreed with post-quantum cryptography (ML-KEM-1024 with ML-DSA-87). Every release ships with its hash, signature and timestamp, so anyone can verify it before installing. It is the sister app of [X39 Evidencia](https://github.com/x39matrix/x39-android) and embeds the [x39-wallet](https://github.com/x39matrix/x39-wallet) engine. It is built for people who need to talk and receive bitcoin without intermediaries.
 
 In the store it still appears as "x39 Comunicaciones"; the name X39 Enlace arrives with the next version.
 
@@ -143,12 +143,12 @@ Edition 45 (withdrawn from the store on 2026-12-24) was built from an earlier co
 
 Messaging uses the `x39-chat` module, which is not published yet; until it is, a complete build requires that tree next to this one. It is the next repository to be released. Releases are signed by the maintainer with his own keystore; unsigned APKs are never published.
 
-## Limits
+## Transparency
 
-- The communications module has not undergone an external audit. The ML-KEM-1024 key agreement authenticated with ML-DSA-87 and the AES-256-GCM encryption are properties of the implementation pending independent verification.
-- Our own signalling server sees IP addresses, times and which two public keys connect; never the content. This app is not a network anonymity tool.
-- Byte-for-byte reproducible builds by third parties are in progress; today we publish the hashes of each release and of the native library.
-- The wallet is non-custodial: keys never leave the device and nobody can recover them on the user's behalf.
+- **Privacy.** The server never sees the content of calls or messages. To connect two people it sees what any server sees (IP addresses, times and which two public keys connect): the app protects the content and is not a network anonymity tool.
+- **Review.** Every release can be verified with its hash, signature and timestamps. The communications module has not yet undergone an external audit: the ML-KEM-1024 key agreement authenticated with ML-DSA-87 and the AES-256-GCM encryption are properties of the implementation pending independent verification.
+- **Reproducible builds.** Byte-for-byte reproduction by third parties is in progress; today we publish the hashes of each release and of the native library.
+- **Wallet.** Non-custodial: keys never leave the device and nobody can recover them on the user's behalf.
 
 ## License
 
