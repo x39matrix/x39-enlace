@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- Billetera de ICP: pantalla de la app para las ediciones con billetera. Privada
+             (exported=false) y, como las del módulo :wallet, solo se abre en Android 6+. -->
+        <activity
+            android:name="io.livekit.android.sample.IcpActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            tools:targetApi="m" />
+        <!-- Enviar ICP. Mientras se envía no se recrea al girar el teléfono ni al cambiar el
+             teclado: la operación en curso sigue en la misma pantalla. -->
+        <activity
+            android:name="io.livekit.android.sample.IcpEnviarActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            tools:targetApi="m" />
+    </application>
+</manifest>

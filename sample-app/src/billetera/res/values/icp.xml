@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pestaña Billetera -->
+    <string name="x39_btc_abrir">Abrir billetera Bitcoin</string>
+    <string name="x39_icp_seccion">BILLETERA ICP</string>
+    <string name="x39_icp_ruta">▲ tus mismas 12 palabras · red Internet Computer</string>
+    <string name="x39_icp_abrir">Abrir billetera ICP</string>
+
+    <!-- Pantalla de la billetera de ICP -->
+    <string name="x39_icp_titulo">Billetera ICP</string>
+    <string name="x39_icp_explica">Tu dirección de ICP sale de las mismas 12 palabras que tu billetera Bitcoin. Para calcularla hay que desbloquear la semilla. No se guarda nada: se vuelve a calcular cada vez que abres esta pantalla.</string>
+    <string name="x39_icp_desbloquear">Desbloquear</string>
+    <string name="x39_icp_sin_billetera">Primero crea o restaura tu billetera Bitcoin: de sus 12 palabras sale también tu dirección de ICP.</string>
+    <string name="x39_icp_ir_a_bitcoin">Ir a la billetera Bitcoin</string>
+    <string name="x39_icp_auth_titulo">Billetera ICP</string>
+    <string name="x39_icp_auth_sub">Desbloquea la semilla para calcular tu dirección de ICP</string>
+    <string name="x39_icp_sin_biblioteca">Esta versión no incluye el módulo de ICP.</string>
+    <string name="x39_icp_fallo_derivar">No se pudo calcular la dirección de ICP.</string>
+
+    <string name="x39_icp_saldo_vacio">— ICP</string>
+    <string name="x39_icp_saldo_valor">%1$s ICP</string>
+    <string name="x39_icp_saldo_sin_consultar">Sin consultar. El saldo solo se pide a la red cuando tú lo indicas.</string>
+    <string name="x39_icp_consultar">Consultar saldo</string>
+    <string name="x39_icp_consultando">Consultando la red de ICP…</string>
+    <string name="x39_icp_saldo_ok">Consultado: %1$s. Respuesta firmada por un nodo de ICP y comprobada en este teléfono; no lleva certificado de consenso.</string>
+    <string name="x39_icp_saldo_fallo">Sin saldo verificado. %1$s</string>
+    <string name="x39_icp_motivo_red">No se pudo conectar con la red de ICP.</string>
+    <string name="x39_icp_motivo_tiempo">La red de ICP no respondió a tiempo.</string>
+    <string name="x39_icp_motivo_autenticacion">La respuesta no pudo autenticarse o la red rechazó la consulta.</string>
+    <string name="x39_icp_motivo_interno">Fallo interno del módulo de ICP.</string>
+
+    <string name="x39_icp_recibir">RECIBIR ICP</string>
+    <string name="x39_icp_cuenta">Cuenta (account identifier)</string>
+    <string name="x39_icp_cuenta_para">Para retirar desde un exchange. Es la del código QR.</string>
+    <string name="x39_icp_principal">Principal</string>
+    <string name="x39_icp_principal_para">Para recibir desde otra billetera de ICP.</string>
+    <string name="x39_icp_copiar">Copiar</string>
+    <string name="x39_icp_copiado">Copiado</string>
+
+    <string name="x39_icp_aviso_pruebas">Billetera de pruebas: tus 12 palabras son de laboratorio, pero el ICP que llegue a esta dirección es real. No envíes aquí más que importes mínimos.</string>
+    <string name="x39_icp_nota_enviar">Enviar es nuevo. Antes de mover cantidades mayores, haz una prueba con un importe pequeño y comprueba que llega.</string>
+    <string name="x39_icp_nota_semilla">Las dos direcciones llevan a la misma cuenta. Salen de tus 12 palabras por la ruta estándar de ICP (m/44\'/223\'/0\'/0/0) y se recuperan con ellas.</string>
+    <string name="x39_icp_nota_red">Las consultas y los envíos van de tu teléfono a icp-api.io, fuera del X39 Túnel salvo que lo tengas en «todo el tráfico». Esa red ve tu dirección IP y la cuenta que usas.</string>
+
+    <!-- Enviar ICP -->
+    <string name="x39_icp_enviar">Enviar ICP</string>
+    <string name="x39_icp_env_titulo">Enviar ICP</string>
+    <string name="x39_icp_env_destino">Cuenta o principal de destino</string>
+    <string name="x39_icp_env_importe">Importe en ICP (por ejemplo 0.5)</string>
+    <string name="x39_icp_env_ayuda">El destino puede ser una cuenta (64 caracteres; es lo que dan los exchanges) o un principal. Pégalo; no lo escribas a mano. Al pulsar «Revisar» se consultan tu saldo y la comisión en la red de ICP.</string>
+    <string name="x39_icp_env_revisar">Revisar</string>
+    <string name="x39_icp_env_faltan">Faltan datos.</string>
+    <string name="x39_icp_env_mismo">Ese destino es tu propia cuenta.</string>
+    <string name="x39_icp_env_consultando">Consultando tu saldo y la comisión en la red de ICP…</string>
+    <string name="x39_icp_env_fallo_consulta">No se pudo consultar el saldo. %1$s</string>
+    <string name="x39_icp_env_datos_raros">La red ha devuelto un saldo o una comisión que no tienen sentido. No se sigue.</string>
+    <string name="x39_icp_env_sin_fondos">No llega el saldo. Tienes %1$s ICP y la red cobra %2$s ICP de comisión por envío.</string>
+    <string name="x39_icp_env_m_destino">Ese destino no es una cuenta ni un principal de ICP.</string>
+    <string name="x39_icp_env_m_destino_suma">El destino tiene algún carácter mal: su suma de comprobación no cuadra. Vuelve a copiarlo.</string>
+    <string name="x39_icp_env_m_destino_prohibido">A ese destino no se puede enviar: lo que llega ahí no es de nadie.</string>
+    <string name="x39_icp_env_m_importe">El importe no vale. Usa solo cifras, con coma o punto y como mucho ocho decimales.</string>
+    <string name="x39_icp_env_m_importe_cero">El importe tiene que ser mayor que cero.</string>
+
+    <string name="x39_icp_env_revisa">Revisa antes de firmar</string>
+    <string name="x39_icp_env_destino_titulo">Cuenta de destino</string>
+    <string name="x39_icp_env_destino_principal">Es la cuenta del principal %1$s</string>
+    <string name="x39_icp_env_importe_linea">Importe: %1$s ICP</string>
+    <string name="x39_icp_env_comision_linea">Comisión de la red: %1$s ICP</string>
+    <string name="x39_icp_env_total_linea">Sale de tu cuenta: %1$s ICP</string>
+    <string name="x39_icp_env_queda_linea">Te quedarán %1$s ICP</string>
+    <string name="x39_icp_env_irreversible">Un envío de ICP no se puede deshacer. Compara la cuenta de destino con la original, grupo a grupo.</string>
+    <string name="x39_icp_env_recomprueba">Después de firmar y antes de enviar, la app comprueba que lo firmado es exactamente esto.</string>
+    <string name="x39_icp_env_firmar">Firmar y enviar</string>
+    <string name="x39_icp_env_corregir">Corregir</string>
+    <string name="x39_icp_env_auth_titulo">Firmar el envío de ICP</string>
+    <string name="x39_icp_env_auth_sub">%1$s ICP a %2$s…</string>
+
+    <string name="x39_icp_env_enviando">Enviando</string>
+    <string name="x39_icp_env_enviando_texto">Firmado. Enviando a la red de ICP y esperando su confirmación. Suele tardar unos segundos; en casos raros, hasta cuatro minutos. No cierres la app.</string>
+    <string name="x39_icp_env_espera">Espera a que termine.</string>
+    <string name="x39_icp_env_hecho">Enviado</string>
+    <string name="x39_icp_env_hecho_texto">%1$s ICP enviados. Bloque %2$s del ledger de ICP, confirmado con certificado de la red.</string>
+    <string name="x39_icp_env_duplicado_texto">Este envío ya estaba hecho: bloque %1$s del ledger de ICP. No se ha pagado dos veces.</string>
+    <string name="x39_icp_env_volver">Volver</string>
+
+    <string name="x39_icp_env_no_enviado">No se ha enviado</string>
+    <string name="x39_icp_env_r_fondos">No llega el saldo: la red dice que tienes %1$s ICP.</string>
+    <string name="x39_icp_env_r_comision">La comisión de la red ha cambiado: ahora es %1$s ICP. Vuelve a revisar el envío.</string>
+    <string name="x39_icp_env_r_antiguo">La revisión era demasiado antigua. Vuelve a revisar el envío.</string>
+    <string name="x39_icp_env_r_futuro">El reloj del teléfono va adelantado. Ponlo en hora y vuelve a revisar el envío.</string>
+    <string name="x39_icp_env_r_sin_conexion">No hay conexión con la red de ICP. No ha salido nada del teléfono.</string>
+    <string name="x39_icp_env_r_ledger">El ledger de ICP lo ha rechazado. %1$s</string>
+    <string name="x39_icp_env_r_firma">No se pudo firmar (%1$s). No ha salido nada del teléfono.</string>
+    <string name="x39_icp_env_r_revision">Lo firmado no coincidía con lo revisado (%1$s). No se ha enviado nada.</string>
+    <string name="x39_icp_env_r_interno">Fallo interno del módulo de ICP. No se ha enviado nada.</string>
+
+    <string name="x39_icp_env_sin_confirmar">Sin confirmar</string>
+    <string name="x39_icp_env_sin_confirmar_texto">No se ha podido confirmar si el envío se ha hecho: %1$s. Puede haberse hecho o no.</string>
+    <string name="x39_icp_env_d_red">se perdió la conexión</string>
+    <string name="x39_icp_env_d_tiempo">la red no contestó a tiempo</string>
+    <string name="x39_icp_env_d_peticion">la red no admitió la petición (comprueba que el teléfono está en hora)</string>
+    <string name="x39_icp_env_d_otro">respuesta sin confirmar (%1$s)</string>
+    <string name="x39_icp_env_que_hacer">Para salir de dudas, pulsa «Reintentar este mismo envío»: si ya estaba hecho, la red lo reconoce y no se paga dos veces. No hagas un envío nuevo a ese destino sin consultar antes tu saldo.</string>
+    <string name="x39_icp_env_reintentar">Reintentar este mismo envío</string>
+    <string name="x39_icp_env_pendiente">Hay un envío sin confirmar: %1$s ICP a %2$s…</string>
+    <string name="x39_icp_env_en_curso">Hay un envío en curso: %1$s ICP a %2$s… Espera a que termine.</string>
+    <string name="x39_icp_env_actualizar">Actualizar</string>
+</resources>

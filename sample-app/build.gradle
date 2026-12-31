@@ -31,8 +31,8 @@ android {
         applicationId "org.x39matrix.llamadas"
         minSdkVersion androidSdk.minVersion
         targetSdkVersion androidSdk.targetVersion
-        versionCode 46
-        versionName "1.0.8"
+        versionCode 47
+        versionName "1.0.9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters 'arm64-v8a' }
     }
@@ -59,8 +59,8 @@ android {
     }
     sourceSets {
         // Billetera: todo lo común a los dos sabores que la llevan vive en src/billetera.
-        general { java.srcDirs += 'src/billetera/java'; res.srcDirs += 'src/billetera/res' }
-        escritorio { java.srcDirs += 'src/billetera/java'; res.srcDirs += 'src/billetera/res' }
+        general { java.srcDirs += 'src/billetera/java'; res.srcDirs += 'src/billetera/res'; jniLibs.srcDirs += 'src/billetera/jniLibs' }
+        escritorio { java.srcDirs += 'src/billetera/java'; res.srcDirs += 'src/billetera/res'; jniLibs.srcDirs += 'src/billetera/jniLibs' }
     }
 
     // Firma de publicación de X-39 (mismo almacén y alias que Evidencia). Nada secreto en este fichero:

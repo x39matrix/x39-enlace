@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ウォレットタブ -->
+    <string name="x39_btc_abrir">Bitcoinウォレットを開く</string>
+    <string name="x39_icp_seccion">ICPウォレット</string>
+    <string name="x39_icp_ruta">▲ 同じ12語 · Internet Computer ネットワーク</string>
+    <string name="x39_icp_abrir">ICPウォレットを開く</string>
+
+    <!-- ICPウォレット画面 -->
+    <string name="x39_icp_titulo">ICPウォレット</string>
+    <string name="x39_icp_explica">ICP のアドレスは、Bitcoin ウォレットと同じ12語から導出されます。計算するにはシードのロック解除が必要です。何も保存されず、この画面を開くたびに計算し直します。</string>
+    <string name="x39_icp_desbloquear">ロック解除</string>
+    <string name="x39_icp_sin_billetera">先に Bitcoin ウォレットを作成または復元してください。ICP のアドレスもその12語から導出されます。</string>
+    <string name="x39_icp_ir_a_bitcoin">Bitcoinウォレットへ</string>
+    <string name="x39_icp_auth_titulo">ICPウォレット</string>
+    <string name="x39_icp_auth_sub">シードのロックを解除して ICP アドレスを計算します</string>
+    <string name="x39_icp_sin_biblioteca">このバージョンには ICP モジュールが含まれていません。</string>
+    <string name="x39_icp_fallo_derivar">ICP アドレスを計算できませんでした。</string>
+
+    <string name="x39_icp_saldo_vacio">— ICP</string>
+    <string name="x39_icp_saldo_valor">%1$s ICP</string>
+    <string name="x39_icp_saldo_sin_consultar">未照会。残高は、あなたが指示したときだけネットワークに問い合わせます。</string>
+    <string name="x39_icp_consultar">残高を照会</string>
+    <string name="x39_icp_consultando">ICP ネットワークに照会中…</string>
+    <string name="x39_icp_saldo_ok">照会：%1$s。応答は ICP のノードが署名し、この端末で検証しました。コンセンサス証明書は付いていません。</string>
+    <string name="x39_icp_saldo_fallo">検証済みの残高はありません。%1$s</string>
+    <string name="x39_icp_motivo_red">ICP ネットワークに接続できませんでした。</string>
+    <string name="x39_icp_motivo_tiempo">ICP ネットワークが時間内に応答しませんでした。</string>
+    <string name="x39_icp_motivo_autenticacion">応答を検証できなかったか、ネットワークが照会を拒否しました。</string>
+    <string name="x39_icp_motivo_interno">ICP モジュールの内部エラーです。</string>
+
+    <string name="x39_icp_recibir">ICPを受け取る</string>
+    <string name="x39_icp_cuenta">アカウント（account identifier）</string>
+    <string name="x39_icp_cuenta_para">取引所からの出金用。QRコードはこちらです。</string>
+    <string name="x39_icp_principal">Principal</string>
+    <string name="x39_icp_principal_para">他の ICP ウォレットから受け取る場合に使います。</string>
+    <string name="x39_icp_copiar">コピー</string>
+    <string name="x39_icp_copiado">コピーしました</string>
+
+    <string name="x39_icp_aviso_pruebas">テスト用ウォレットです。この12語は検証用ですが、このアドレスに届く ICP は本物です。ごく少額以外は送らないでください。</string>
+    <string name="x39_icp_nota_enviar">送金は新しい機能です。大きな金額を動かす前に、まず少額で試し、届くことを確認してください。</string>
+    <string name="x39_icp_nota_semilla">2つのアドレスは同じアカウントを指します。あなたの12語から ICP の標準パス（m/44\'/223\'/0\'/0/0）で導出され、その12語で復元できます。</string>
+    <string name="x39_icp_nota_red">照会と送金は端末から icp-api.io へ送られ、「すべての通信」に設定していない限り X39 トンネルの外を通ります。そのネットワークには、あなたの IP アドレスと使用するアカウントが見えます。</string>
+
+    <!-- ICPを送る -->
+    <string name="x39_icp_enviar">ICPを送る</string>
+    <string name="x39_icp_env_titulo">ICPを送る</string>
+    <string name="x39_icp_env_destino">送金先のアカウントまたは Principal</string>
+    <string name="x39_icp_env_importe">金額（ICP、例：0.5）</string>
+    <string name="x39_icp_env_ayuda">送金先には、アカウント（64文字。取引所が提示するもの）または Principal を指定できます。手入力せず、貼り付けてください。「確認」を押すと、ICP ネットワークに残高と手数料を照会します。</string>
+    <string name="x39_icp_env_revisar">確認</string>
+    <string name="x39_icp_env_faltan">入力が不足しています。</string>
+    <string name="x39_icp_env_mismo">その送金先はあなた自身のアカウントです。</string>
+    <string name="x39_icp_env_consultando">ICP ネットワークに残高と手数料を照会中…</string>
+    <string name="x39_icp_env_fallo_consulta">残高を照会できませんでした。%1$s</string>
+    <string name="x39_icp_env_datos_raros">ネットワークから返された残高または手数料が不正です。ここで中止します。</string>
+    <string name="x39_icp_env_sin_fondos">残高が足りません。残高は %1$s ICP で、ネットワークの手数料は1回の送金につき %2$s ICP です。</string>
+    <string name="x39_icp_env_m_destino">その送金先は ICP のアカウントでも Principal でもありません。</string>
+    <string name="x39_icp_env_m_destino_suma">送金先に誤った文字があります（チェックサムが一致しません）。もう一度コピーしてください。</string>
+    <string name="x39_icp_env_m_destino_prohibido">その送金先には送れません。そこに届いたものは誰のものにもなりません。</string>
+    <string name="x39_icp_env_m_importe">金額が正しくありません。数字のみを使い、小数点（カンマまたはピリオド）以下は8桁までにしてください。</string>
+    <string name="x39_icp_env_m_importe_cero">金額は0より大きくしてください。</string>
+
+    <string name="x39_icp_env_revisa">署名の前に確認</string>
+    <string name="x39_icp_env_destino_titulo">送金先アカウント</string>
+    <string name="x39_icp_env_destino_principal">Principal %1$s のアカウントです</string>
+    <string name="x39_icp_env_importe_linea">金額：%1$s ICP</string>
+    <string name="x39_icp_env_comision_linea">ネットワーク手数料：%1$s ICP</string>
+    <string name="x39_icp_env_total_linea">アカウントから出る合計：%1$s ICP</string>
+    <string name="x39_icp_env_queda_linea">送金後の残高：%1$s ICP</string>
+    <string name="x39_icp_env_irreversible">ICP の送金は取り消せません。送金先アカウントを元の文字列とグループごとに見比べてください。</string>
+    <string name="x39_icp_env_recomprueba">署名後、送信前に、署名した内容がこの通りであることをアプリが確認します。</string>
+    <string name="x39_icp_env_firmar">署名して送る</string>
+    <string name="x39_icp_env_corregir">修正する</string>
+    <string name="x39_icp_env_auth_titulo">ICP の送金に署名</string>
+    <string name="x39_icp_env_auth_sub">%1$s ICP を %2$s… へ</string>
+
+    <string name="x39_icp_env_enviando">送信中</string>
+    <string name="x39_icp_env_enviando_texto">署名しました。ICP ネットワークへ送信し、確認を待っています。通常は数秒ですが、まれに最大4分かかります。アプリを閉じないでください。</string>
+    <string name="x39_icp_env_espera">完了するまでお待ちください。</string>
+    <string name="x39_icp_env_hecho">送金完了</string>
+    <string name="x39_icp_env_hecho_texto">%1$s ICP を送金しました。ICP レジャーのブロック %2$s。ネットワークの証明書で確認済みです。</string>
+    <string name="x39_icp_env_duplicado_texto">この送金はすでに完了していました（ICP レジャーのブロック %1$s）。二重に支払われてはいません。</string>
+    <string name="x39_icp_env_volver">戻る</string>
+
+    <string name="x39_icp_env_no_enviado">送金されていません</string>
+    <string name="x39_icp_env_r_fondos">残高が足りません。ネットワークによると残高は %1$s ICP です。</string>
+    <string name="x39_icp_env_r_comision">ネットワーク手数料が変わりました（現在 %1$s ICP）。もう一度確認してください。</string>
+    <string name="x39_icp_env_r_antiguo">確認から時間が経ちすぎています。もう一度確認してください。</string>
+    <string name="x39_icp_env_r_futuro">端末の時計が進んでいます。時刻を合わせてから、もう一度確認してください。</string>
+    <string name="x39_icp_env_r_sin_conexion">ICP ネットワークに接続できません。端末からは何も送信されていません。</string>
+    <string name="x39_icp_env_r_ledger">ICP レジャーが拒否しました。%1$s</string>
+    <string name="x39_icp_env_r_firma">署名できませんでした（%1$s）。端末からは何も送信されていません。</string>
+    <string name="x39_icp_env_r_revision">署名した内容が確認した内容と一致しませんでした（%1$s）。何も送信されていません。</string>
+    <string name="x39_icp_env_r_interno">ICP モジュールの内部エラーです。何も送信されていません。</string>
+
+    <string name="x39_icp_env_sin_confirmar">未確認</string>
+    <string name="x39_icp_env_sin_confirmar_texto">送金が実行されたかどうか確認できませんでした：%1$s。実行された可能性も、されていない可能性もあります。</string>
+    <string name="x39_icp_env_d_red">接続が切れました</string>
+    <string name="x39_icp_env_d_tiempo">ネットワークが時間内に応答しませんでした</string>
+    <string name="x39_icp_env_d_peticion">ネットワークがリクエストを受け付けませんでした（端末の時刻が正しいか確認してください）</string>
+    <string name="x39_icp_env_d_otro">応答を確認できませんでした（%1$s）</string>
+    <string name="x39_icp_env_que_hacer">確かめるには「この送金をもう一度試す」を押してください。すでに実行済みならネットワークがそれを認識し、二重に支払われることはありません。残高を照会せずに、同じ送金先へ新しい送金をしないでください。</string>
+    <string name="x39_icp_env_reintentar">この送金をもう一度試す</string>
+    <string name="x39_icp_env_pendiente">未確認の送金があります：%1$s ICP を %2$s… へ</string>
+    <string name="x39_icp_env_en_curso">送金を処理中です：%1$s ICP を %2$s… へ。完了するまでお待ちください。</string>
+    <string name="x39_icp_env_actualizar">更新</string>
+</resources>

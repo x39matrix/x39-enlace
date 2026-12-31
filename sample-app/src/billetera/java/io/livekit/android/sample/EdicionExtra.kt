@@ -94,14 +94,17 @@ internal object EdicionExtra {
 
     private fun cuerpo(a: X39CallActivity): View {
         val col = a.columnaScroll()
-        col.addView(a.cabeceraMatrix())
+        // Cabecera reducida: así caben las dos billeteras sin tener que desplazar la pantalla.
+        col.addView(a.cabeceraMatrix().apply {
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, a.dp(96)).apply { bottomMargin = a.dp(4) }
+        })
         col.addView(a.tituloSeccion(a.getString(R.string.x39_billetera_titulo)))
         val card = a.tarjetaCol()
         card.addView(TextView(a).apply {
             text = a.getString(R.string.x39_billetera_ruta); textSize = 11f; setTextColor(a.gris); gravity = Gravity.CENTER
             setPadding(0, a.dp(8), 0, a.dp(14))
         })
-        card.addView(a.botonAncho(a.getString(R.string.x39_billetera_abrir), a.claro, a.grafito) { abrir(a, BilleteraActivity::class.java) })
+        card.addView(a.botonAncho(a.getString(R.string.x39_btc_abrir), a.claro, a.grafito) { abrir(a, BilleteraActivity::class.java) })
         card.addView(View(a).apply { layoutParams = LinearLayout.LayoutParams(1, a.dp(10)) })
         val accs = LinearLayout(a).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -116,6 +119,15 @@ internal object EdicionExtra {
         accs.addView(bEnv)
         card.addView(accs)
         col.addView(card)
+        // Billetera de ICP: misma semilla, otra red. La pantalla (IcpActivity) es de la app, no del módulo :wallet.
+        col.addView(a.tituloSeccion(a.getString(R.string.x39_icp_seccion)))
+        val icp = a.tarjetaCol()
+        icp.addView(TextView(a).apply {
+            text = a.getString(R.string.x39_icp_ruta); textSize = 11f; setTextColor(a.gris); gravity = Gravity.CENTER
+            setPadding(0, a.dp(8), 0, a.dp(14))
+        })
+        icp.addView(a.botonAncho(a.getString(R.string.x39_icp_abrir), a.claro, a.grafito) { abrir(a, IcpActivity::class.java) })
+        col.addView(icp)
         // Solo en el sabor `escritorio`: tarjeta de telemetría del nodo y CKPool. En `general`, null.
         ExtraEscritorio.tarjetaExtra(a)?.let { col.addView(it) }
         col.addView(TextView(a).apply {

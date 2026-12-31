@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 钱包标签页 -->
+    <string name="x39_btc_abrir">打开 Bitcoin 钱包</string>
+    <string name="x39_icp_seccion">ICP 钱包</string>
+    <string name="x39_icp_ruta">▲ 同一组 12 个助记词 · Internet Computer 网络</string>
+    <string name="x39_icp_abrir">打开 ICP 钱包</string>
+
+    <!-- ICP 钱包界面 -->
+    <string name="x39_icp_titulo">ICP 钱包</string>
+    <string name="x39_icp_explica">你的 ICP 地址与 Bitcoin 钱包出自同一组 12 个助记词。计算它需要解锁助记词。不保存任何内容：每次打开此界面都会重新计算。</string>
+    <string name="x39_icp_desbloquear">解锁</string>
+    <string name="x39_icp_sin_billetera">请先创建或恢复你的 Bitcoin 钱包：你的 ICP 地址同样出自它的 12 个助记词。</string>
+    <string name="x39_icp_ir_a_bitcoin">前往 Bitcoin 钱包</string>
+    <string name="x39_icp_auth_titulo">ICP 钱包</string>
+    <string name="x39_icp_auth_sub">解锁助记词以计算你的 ICP 地址</string>
+    <string name="x39_icp_sin_biblioteca">此版本不包含 ICP 模块。</string>
+    <string name="x39_icp_fallo_derivar">无法计算 ICP 地址。</string>
+
+    <string name="x39_icp_saldo_vacio">— ICP</string>
+    <string name="x39_icp_saldo_valor">%1$s ICP</string>
+    <string name="x39_icp_saldo_sin_consultar">尚未查询。只有在你要求时才会向网络查询余额。</string>
+    <string name="x39_icp_consultar">查询余额</string>
+    <string name="x39_icp_consultando">正在查询 ICP 网络…</string>
+    <string name="x39_icp_saldo_ok">已查询：%1$s。回复由一个 ICP 节点签名，并已在本机验证；不带共识证书。</string>
+    <string name="x39_icp_saldo_fallo">没有经过验证的余额。%1$s</string>
+    <string name="x39_icp_motivo_red">无法连接 ICP 网络。</string>
+    <string name="x39_icp_motivo_tiempo">ICP 网络未在规定时间内回应。</string>
+    <string name="x39_icp_motivo_autenticacion">回复无法通过验证，或网络拒绝了查询。</string>
+    <string name="x39_icp_motivo_interno">ICP 模块内部故障。</string>
+
+    <string name="x39_icp_recibir">接收 ICP</string>
+    <string name="x39_icp_cuenta">账户（account identifier）</string>
+    <string name="x39_icp_cuenta_para">用于从交易所提币。二维码里的就是它。</string>
+    <string name="x39_icp_principal">Principal</string>
+    <string name="x39_icp_principal_para">用于从其他 ICP 钱包接收。</string>
+    <string name="x39_icp_copiar">复制</string>
+    <string name="x39_icp_copiado">已复制</string>
+
+    <string name="x39_icp_aviso_pruebas">测试钱包：它的 12 个助记词属于实验用途，但发到这个地址的 ICP 是真实的。请只发送极小的金额。</string>
+    <string name="x39_icp_nota_enviar">发送是新功能。在转出较大金额之前，请先用小额测试，并确认已到账。</string>
+    <string name="x39_icp_nota_semilla">两个地址指向同一个账户。它们由你的 12 个助记词经 ICP 标准路径（m/44\'/223\'/0\'/0/0）派生，并可用这些助记词恢复。</string>
+    <string name="x39_icp_nota_red">查询和发送都从你的手机发往 icp-api.io，除非你设置为“全部流量”，否则不经过 X39 隧道。该网络能看到你的 IP 地址和你使用的账户。</string>
+
+    <!-- 发送 ICP -->
+    <string name="x39_icp_enviar">发送 ICP</string>
+    <string name="x39_icp_env_titulo">发送 ICP</string>
+    <string name="x39_icp_env_destino">目标账户或 Principal</string>
+    <string name="x39_icp_env_importe">金额（ICP，例如 0.5）</string>
+    <string name="x39_icp_env_ayuda">目标可以是账户（64 个字符，交易所提供的就是它）或 Principal。请粘贴，不要手动输入。点击“检查”时会向 ICP 网络查询你的余额和手续费。</string>
+    <string name="x39_icp_env_revisar">检查</string>
+    <string name="x39_icp_env_faltan">信息不完整。</string>
+    <string name="x39_icp_env_mismo">该目标是你自己的账户。</string>
+    <string name="x39_icp_env_consultando">正在向 ICP 网络查询你的余额和手续费…</string>
+    <string name="x39_icp_env_fallo_consulta">无法查询余额。%1$s</string>
+    <string name="x39_icp_env_datos_raros">网络返回的余额或手续费不合理，操作已中止。</string>
+    <string name="x39_icp_env_sin_fondos">余额不足。你有 %1$s ICP，网络每次发送收取 %2$s ICP 手续费。</string>
+    <string name="x39_icp_env_m_destino">该目标既不是 ICP 账户，也不是 Principal。</string>
+    <string name="x39_icp_env_m_destino_suma">目标中有字符错误：校验和不匹配。请重新复制。</string>
+    <string name="x39_icp_env_m_destino_prohibido">不能发送到该目标：发到那里的资金不属于任何人。</string>
+    <string name="x39_icp_env_m_importe">金额无效。只能使用数字，可带逗号或小数点，最多八位小数。</string>
+    <string name="x39_icp_env_m_importe_cero">金额必须大于零。</string>
+
+    <string name="x39_icp_env_revisa">签名前请检查</string>
+    <string name="x39_icp_env_destino_titulo">目标账户</string>
+    <string name="x39_icp_env_destino_principal">这是 Principal %1$s 的账户</string>
+    <string name="x39_icp_env_importe_linea">金额：%1$s ICP</string>
+    <string name="x39_icp_env_comision_linea">网络手续费：%1$s ICP</string>
+    <string name="x39_icp_env_total_linea">从你的账户转出：%1$s ICP</string>
+    <string name="x39_icp_env_queda_linea">转出后剩余：%1$s ICP</string>
+    <string name="x39_icp_env_irreversible">ICP 发送后无法撤销。请把目标账户与原始内容逐组核对。</string>
+    <string name="x39_icp_env_recomprueba">签名之后、发送之前，应用会核对已签名的内容与此处完全一致。</string>
+    <string name="x39_icp_env_firmar">签名并发送</string>
+    <string name="x39_icp_env_corregir">修改</string>
+    <string name="x39_icp_env_auth_titulo">为 ICP 发送签名</string>
+    <string name="x39_icp_env_auth_sub">%1$s ICP 发往 %2$s…</string>
+
+    <string name="x39_icp_env_enviando">正在发送</string>
+    <string name="x39_icp_env_enviando_texto">已签名。正在发送到 ICP 网络并等待确认。通常只需几秒，个别情况下最长四分钟。请不要关闭应用。</string>
+    <string name="x39_icp_env_espera">请等待完成。</string>
+    <string name="x39_icp_env_hecho">已发送</string>
+    <string name="x39_icp_env_hecho_texto">已发送 %1$s ICP。ICP 账本第 %2$s 个区块，已由网络证书确认。</string>
+    <string name="x39_icp_env_duplicado_texto">这笔发送此前已经完成：ICP 账本第 %1$s 个区块。没有重复付款。</string>
+    <string name="x39_icp_env_volver">返回</string>
+
+    <string name="x39_icp_env_no_enviado">未发送</string>
+    <string name="x39_icp_env_r_fondos">余额不足：网络显示你有 %1$s ICP。</string>
+    <string name="x39_icp_env_r_comision">网络手续费已变更：现在为 %1$s ICP。请重新检查这笔发送。</string>
+    <string name="x39_icp_env_r_antiguo">检查的时间过久。请重新检查这笔发送。</string>
+    <string name="x39_icp_env_r_futuro">手机时钟偏快。请校准时间后重新检查这笔发送。</string>
+    <string name="x39_icp_env_r_sin_conexion">无法连接 ICP 网络。没有任何内容离开手机。</string>
+    <string name="x39_icp_env_r_ledger">ICP 账本拒绝了这笔发送。%1$s</string>
+    <string name="x39_icp_env_r_firma">无法签名（%1$s）。没有任何内容离开手机。</string>
+    <string name="x39_icp_env_r_revision">已签名的内容与检查的内容不一致（%1$s）。没有发送任何内容。</string>
+    <string name="x39_icp_env_r_interno">ICP 模块内部故障。没有发送任何内容。</string>
+
+    <string name="x39_icp_env_sin_confirmar">未确认</string>
+    <string name="x39_icp_env_sin_confirmar_texto">无法确认这笔发送是否已完成：%1$s。可能已完成，也可能没有。</string>
+    <string name="x39_icp_env_d_red">连接中断</string>
+    <string name="x39_icp_env_d_tiempo">网络未及时回应</string>
+    <string name="x39_icp_env_d_peticion">网络未接受请求（请确认手机时间是否准确）</string>
+    <string name="x39_icp_env_d_otro">回复未能确认（%1$s）</string>
+    <string name="x39_icp_env_que_hacer">要确认结果，请点击“重试这同一笔发送”：如果此前已完成，网络会识别出来，不会重复付款。在查询余额之前，请不要向该目标发起新的发送。</string>
+    <string name="x39_icp_env_reintentar">重试这同一笔发送</string>
+    <string name="x39_icp_env_pendiente">有一笔未确认的发送：%1$s ICP 发往 %2$s…</string>
+    <string name="x39_icp_env_en_curso">有一笔发送正在进行：%1$s ICP 发往 %2$s… 请等待完成。</string>
+    <string name="x39_icp_env_actualizar">刷新</string>
+</resources>

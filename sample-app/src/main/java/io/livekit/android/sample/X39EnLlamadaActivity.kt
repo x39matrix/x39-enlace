@@ -576,8 +576,9 @@ class X39EnLlamadaActivity : AppCompatActivity(), BusUi.Oyente {
         }
         col.addView(tvEstado)
 
-        col.addView(chipCifrado())
-        col.addView(tarjetaSas())
+        val tarjetaPalabras = tarjetaSas().apply { visibility = View.GONE }
+        col.addView(chipCifrado(tarjetaPalabras))
+        col.addView(tarjetaPalabras)
 
         col.addView(View(this).apply {
             layoutParams = LinearLayout.LayoutParams(1, 0, 1f)
@@ -604,19 +605,21 @@ class X39EnLlamadaActivity : AppCompatActivity(), BusUi.Oyente {
             getString(R.string.x39_llamada_pie_sin_tunel)
         }
 
-    private fun chipCifrado(): View {
+    private fun chipCifrado(tarjeta: View): View {
         val f = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(16); gravity = Gravity.CENTER_HORIZONTAL }
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            isClickable = true
+            setOnClickListener {
+                tarjeta.visibility =
+                    if (tarjeta.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+            }
         }
         f.addView(icono(R.drawable.x39_ic_candado, ambar, 14))
-        f.addView(TextView(this).apply {
-            text = "  " + getString(R.string.x39_cifrada_e2e)   // los 2 espacios separan del candado
-            textSize = 12f; setTextColor(gris)
-        })
         return f
     }
 

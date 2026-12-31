@@ -541,7 +541,9 @@ class X39CallActivity : AppCompatActivity(), BusUi.Oyente {
                 setTypeface(typeface, Typeface.BOLD)
             })
             addView(TextView(this@X39CallActivity).apply {
-                text = if (c.ultimoMio) getString(R.string.x39_conversacion_ultimo_mio, c.ultimo) else c.ultimo
+                // Una ubicación se anuncia como tal, no con sus coordenadas en crudo.
+                val ultimo = if (Ubicacion.deTexto(c.ultimo) != null) getString(R.string.x39_chat_ubi_titulo) else c.ultimo
+                text = if (c.ultimoMio) getString(R.string.x39_conversacion_ultimo_mio, ultimo) else ultimo
                 textSize = 13f
                 setTextColor(if (c.sinLeer > 0) claro else gris)
                 maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
@@ -632,6 +634,13 @@ class X39CallActivity : AppCompatActivity(), BusUi.Oyente {
         val g4 = tarjetaCol()
         g4.addView(filaAjuste(R.drawable.x39_ic_mensajes, getString(R.string.x39_ajustes_borrado_defecto),
             getString(Mensajes.borradoPorDefecto().frase)) { elegirBorradoPorDefecto() })
+        // Enviar ubicación: apagado de fábrica. Apagado, la app no pide el permiso ni toca el GPS.
+        g4.addView(separador())
+        g4.addView(filaToggle(R.drawable.x39_ic_ubicacion, getString(R.string.x39_ajustes_ubicacion),
+            getString(if (Ubicacion.activada(this)) R.string.x39_ajustes_ubicacion_si else R.string.x39_ajustes_ubicacion_no),
+            Ubicacion.activada(this)) {
+            Ubicacion.activar(this, !Ubicacion.activada(this)); refrescarAjustes()
+        })
         col.addView(g4)
 
         col.addView(tituloSeccion(getString(R.string.x39_idioma)))

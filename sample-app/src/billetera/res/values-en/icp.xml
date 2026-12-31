@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wallet tab -->
+    <string name="x39_btc_abrir">Open Bitcoin wallet</string>
+    <string name="x39_icp_seccion">ICP WALLET</string>
+    <string name="x39_icp_ruta">▲ your same 12 words · Internet Computer network</string>
+    <string name="x39_icp_abrir">Open ICP wallet</string>
+
+    <!-- ICP wallet screen -->
+    <string name="x39_icp_titulo">ICP wallet</string>
+    <string name="x39_icp_explica">Your ICP address comes from the same 12 words as your Bitcoin wallet. Working it out requires unlocking the seed. Nothing is stored: it is worked out again every time you open this screen.</string>
+    <string name="x39_icp_desbloquear">Unlock</string>
+    <string name="x39_icp_sin_billetera">Create or restore your Bitcoin wallet first: your ICP address comes from its 12 words too.</string>
+    <string name="x39_icp_ir_a_bitcoin">Go to the Bitcoin wallet</string>
+    <string name="x39_icp_auth_titulo">ICP wallet</string>
+    <string name="x39_icp_auth_sub">Unlock the seed to work out your ICP address</string>
+    <string name="x39_icp_sin_biblioteca">This version does not include the ICP module.</string>
+    <string name="x39_icp_fallo_derivar">The ICP address could not be worked out.</string>
+
+    <string name="x39_icp_saldo_vacio">— ICP</string>
+    <string name="x39_icp_saldo_valor">%1$s ICP</string>
+    <string name="x39_icp_saldo_sin_consultar">Not checked. The balance is only requested from the network when you ask for it.</string>
+    <string name="x39_icp_consultar">Check balance</string>
+    <string name="x39_icp_consultando">Querying the ICP network…</string>
+    <string name="x39_icp_saldo_ok">Checked: %1$s. Reply signed by an ICP node and verified on this phone; it carries no consensus certificate.</string>
+    <string name="x39_icp_saldo_fallo">No verified balance. %1$s</string>
+    <string name="x39_icp_motivo_red">Could not connect to the ICP network.</string>
+    <string name="x39_icp_motivo_tiempo">The ICP network did not answer in time.</string>
+    <string name="x39_icp_motivo_autenticacion">The reply could not be authenticated, or the network rejected the query.</string>
+    <string name="x39_icp_motivo_interno">Internal failure of the ICP module.</string>
+
+    <string name="x39_icp_recibir">RECEIVE ICP</string>
+    <string name="x39_icp_cuenta">Account (account identifier)</string>
+    <string name="x39_icp_cuenta_para">For withdrawing from an exchange. It is the one in the QR code.</string>
+    <string name="x39_icp_principal">Principal</string>
+    <string name="x39_icp_principal_para">For receiving from another ICP wallet.</string>
+    <string name="x39_icp_copiar">Copy</string>
+    <string name="x39_icp_copiado">Copied</string>
+
+    <string name="x39_icp_aviso_pruebas">Test wallet: its 12 words are lab material, but any ICP sent to this address is real. Do not send more than minimal amounts here.</string>
+    <string name="x39_icp_nota_enviar">Sending is new. Before moving larger amounts, try a small one first and check that it arrives.</string>
+    <string name="x39_icp_nota_semilla">Both addresses lead to the same account. They come from your 12 words through the standard ICP path (m/44\'/223\'/0\'/0/0) and are recovered with them.</string>
+    <string name="x39_icp_nota_red">Queries and transfers go from your phone to icp-api.io, outside the X39 Tunnel unless you have it set to “all traffic”. That network sees your IP address and the account you use.</string>
+
+    <!-- Send ICP -->
+    <string name="x39_icp_enviar">Send ICP</string>
+    <string name="x39_icp_env_titulo">Send ICP</string>
+    <string name="x39_icp_env_destino">Destination account or principal</string>
+    <string name="x39_icp_env_importe">Amount in ICP (for example 0.5)</string>
+    <string name="x39_icp_env_ayuda">The destination can be an account (64 characters; what exchanges give you) or a principal. Paste it; do not type it by hand. Tapping “Review” queries your balance and the fee on the ICP network.</string>
+    <string name="x39_icp_env_revisar">Review</string>
+    <string name="x39_icp_env_faltan">Some data is missing.</string>
+    <string name="x39_icp_env_mismo">That destination is your own account.</string>
+    <string name="x39_icp_env_consultando">Querying your balance and the fee on the ICP network…</string>
+    <string name="x39_icp_env_fallo_consulta">The balance could not be checked. %1$s</string>
+    <string name="x39_icp_env_datos_raros">The network returned a balance or a fee that makes no sense. Stopping here.</string>
+    <string name="x39_icp_env_sin_fondos">Not enough balance. You have %1$s ICP and the network charges a fee of %2$s ICP per transfer.</string>
+    <string name="x39_icp_env_m_destino">That destination is neither an ICP account nor a principal.</string>
+    <string name="x39_icp_env_m_destino_suma">The destination has a wrong character: its checksum does not match. Copy it again.</string>
+    <string name="x39_icp_env_m_destino_prohibido">You cannot send to that destination: whatever arrives there belongs to no one.</string>
+    <string name="x39_icp_env_m_importe">The amount is not valid. Use digits only, with a comma or a point and at most eight decimals.</string>
+    <string name="x39_icp_env_m_importe_cero">The amount must be greater than zero.</string>
+
+    <string name="x39_icp_env_revisa">Review before signing</string>
+    <string name="x39_icp_env_destino_titulo">Destination account</string>
+    <string name="x39_icp_env_destino_principal">It is the account of principal %1$s</string>
+    <string name="x39_icp_env_importe_linea">Amount: %1$s ICP</string>
+    <string name="x39_icp_env_comision_linea">Network fee: %1$s ICP</string>
+    <string name="x39_icp_env_total_linea">Leaves your account: %1$s ICP</string>
+    <string name="x39_icp_env_queda_linea">You will have %1$s ICP left</string>
+    <string name="x39_icp_env_irreversible">An ICP transfer cannot be undone. Compare the destination account with the original, group by group.</string>
+    <string name="x39_icp_env_recomprueba">After signing and before sending, the app checks that what was signed is exactly this.</string>
+    <string name="x39_icp_env_firmar">Sign and send</string>
+    <string name="x39_icp_env_corregir">Edit</string>
+    <string name="x39_icp_env_auth_titulo">Sign the ICP transfer</string>
+    <string name="x39_icp_env_auth_sub">%1$s ICP to %2$s…</string>
+
+    <string name="x39_icp_env_enviando">Sending</string>
+    <string name="x39_icp_env_enviando_texto">Signed. Sending to the ICP network and waiting for its confirmation. It usually takes a few seconds; in rare cases, up to four minutes. Do not close the app.</string>
+    <string name="x39_icp_env_espera">Wait until it finishes.</string>
+    <string name="x39_icp_env_hecho">Sent</string>
+    <string name="x39_icp_env_hecho_texto">%1$s ICP sent. Block %2$s of the ICP ledger, confirmed with a certificate from the network.</string>
+    <string name="x39_icp_env_duplicado_texto">This transfer had already been made: block %1$s of the ICP ledger. It was not paid twice.</string>
+    <string name="x39_icp_env_volver">Back</string>
+
+    <string name="x39_icp_env_no_enviado">Not sent</string>
+    <string name="x39_icp_env_r_fondos">Not enough balance: the network says you have %1$s ICP.</string>
+    <string name="x39_icp_env_r_comision">The network fee has changed: it is now %1$s ICP. Review the transfer again.</string>
+    <string name="x39_icp_env_r_antiguo">The review was too old. Review the transfer again.</string>
+    <string name="x39_icp_env_r_futuro">The phone clock is running ahead. Set the time and review the transfer again.</string>
+    <string name="x39_icp_env_r_sin_conexion">No connection to the ICP network. Nothing has left the phone.</string>
+    <string name="x39_icp_env_r_ledger">The ICP ledger rejected it. %1$s</string>
+    <string name="x39_icp_env_r_firma">Could not sign (%1$s). Nothing has left the phone.</string>
+    <string name="x39_icp_env_r_revision">What was signed did not match what was reviewed (%1$s). Nothing was sent.</string>
+    <string name="x39_icp_env_r_interno">Internal failure of the ICP module. Nothing was sent.</string>
+
+    <string name="x39_icp_env_sin_confirmar">Unconfirmed</string>
+    <string name="x39_icp_env_sin_confirmar_texto">It could not be confirmed whether the transfer was made: %1$s. It may or may not have gone through.</string>
+    <string name="x39_icp_env_d_red">the connection was lost</string>
+    <string name="x39_icp_env_d_tiempo">the network did not answer in time</string>
+    <string name="x39_icp_env_d_peticion">the network did not accept the request (check that the phone clock is right)</string>
+    <string name="x39_icp_env_d_otro">unconfirmed reply (%1$s)</string>
+    <string name="x39_icp_env_que_hacer">To find out, tap “Retry this same transfer”: if it had already been made, the network recognises it and it is not paid twice. Do not make a new transfer to that destination without checking your balance first.</string>
+    <string name="x39_icp_env_reintentar">Retry this same transfer</string>
+    <string name="x39_icp_env_pendiente">There is an unconfirmed transfer: %1$s ICP to %2$s…</string>
+    <string name="x39_icp_env_en_curso">A transfer is in progress: %1$s ICP to %2$s… Wait until it finishes.</string>
+    <string name="x39_icp_env_actualizar">Refresh</string>
+</resources>

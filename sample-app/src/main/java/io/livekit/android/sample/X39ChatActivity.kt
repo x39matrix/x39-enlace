@@ -81,6 +81,17 @@ class X39ChatActivity : AppCompatActivity(), Mensajes.Oyente {
             if (uri != null) prepararEnvio(uri, claseElegida)
         }
 
+    // --- Enviar ubicación (un punto) ---
+    private var peticionUbicacion: Ubicacion.Peticion? = null
+    private var dialogoUbicacion: AlertDialog? = null
+
+    /** Permiso de ubicación: solo se pide al pulsar «Ubicación», nunca antes. */
+    private val permisoUbicacion =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+            if (res[android.Manifest.permission.ACCESS_FINE_LOCATION] == true) buscarUbicacion()
+            else toast(getString(R.string.x39_chat_ubi_sin_permiso))
+        }
+
     private fun antiCaptura(): Boolean =
         getSharedPreferences("x39", MODE_PRIVATE).getBoolean("anticaptura", true)
 
@@ -121,6 +132,8 @@ class X39ChatActivity : AppCompatActivity(), Mensajes.Oyente {
         // Salir de la sala a media grabación no puede dejar el micro abierto.
         if (grabadora != null) cancelarGrabacion()
         if (reproductor != null) pararAudio()
+        // Salir de la sala con el GPS buscando no puede dejarlo encendido.
+        cortarUbicacion()
         if (Mensajes.salaAbierta == bh) Mensajes.salaAbierta = null
     }
 
@@ -485,6 +498,7 @@ class X39ChatActivity : AppCompatActivity(), Mensajes.Oyente {
             getString(R.string.x39_chat_adj_foto),
             getString(R.string.x39_chat_adj_video),
             getString(R.string.x39_chat_adj_documento),
+            getString(R.string.x39_chat_adj_ubicacion),
         )
         val clases = arrayOf(
             Adjuntos.Clase.FOTO, Adjuntos.Clase.VIDEO, Adjuntos.Clase.DOCUMENTO,
@@ -493,10 +507,166 @@ class X39ChatActivity : AppCompatActivity(), Mensajes.Oyente {
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.x39_chat_adjuntar))
             .setItems(opciones) { _, i ->
+                // La última opción no es un fichero: es el punto donde está el móvil ahora.
+                if (i >= clases.size) { enviarUbicacion(); return@setItems }
                 claseElegida = clases[i]
                 elegirFichero.launch(filtros[i])
             }
             .show()
+    }
+
+    // ===== Ubicación ===========================================================
+
+    /**
+     * Enviar UN punto: dónde está el móvil ahora. No hay seguimiento ni ubicación en
+     * directo. Tres puertas antes de que salga nada: el interruptor de Ajustes (apagado
+     * de fábrica), el permiso de Android y la confirmación con las coordenadas a la vista.
+     */
+    private fun enviarUbicacion() {
+        if (!Ubicacion.activada(this)) {
+            AlertDialog.Builder(this)
+                .setTitle(getString(R.string.x39_chat_adj_ubicacion))
+                .setMessage(getString(R.string.x39_chat_ubi_apagada))
+                .setPositiveButton(getString(R.string.x39_entendido), null)
+                .show()
+            return
+        }
+        if (!Ubicacion.tienePermiso(this)) {
+            // Android 12+ exige pedir la aproximada junto con la precisa.
+            permisoUbicacion.launch(
+                arrayOf(
+                    android.Manifest.permission.ACCESS_FINE_LOCATION,
+                    android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                ),
+            )
+            return
+        }
+        buscarUbicacion()
+    }
+
+    /**
+     * Pide el punto con un aviso a la vista; se puede cancelar en cualquier momento.
+     * De serie solo se pregunta al GPS. La red (más rápida, menos precisa, y calculada
+     * por el servicio de ubicación del móvil) solo entra si se pulsa «Usar la red».
+     */
+    private fun buscarUbicacion(conRed: Boolean = false) {
+        if (!Ubicacion.gpsEncendido(this)) {
+            AlertDialog.Builder(this)
+                .setTitle(getString(R.string.x39_chat_adj_ubicacion))
+                .setMessage(getString(R.string.x39_chat_ubi_gps_apagado))
+                .setPositiveButton(getString(R.string.x39_chat_ubi_abrir_ajustes)) { _, _ ->
+                    runCatching {
+                        startActivity(Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                    }
+                }
+                .setNegativeButton(getString(R.string.x39_cancelar), null)
+                .show()
+            return
+        }
+        cortarUbicacion()
+        val buscando = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.x39_chat_adj_ubicacion))
+            .setMessage(getString(if (conRed) R.string.x39_chat_ubi_buscando_red else R.string.x39_chat_ubi_buscando))
+            .setNegativeButton(getString(R.string.x39_cancelar)) { _, _ -> cortarUbicacion() }
+            .setCancelable(false)
+        if (!conRed) {
+            buscando.setPositiveButton(getString(R.string.x39_chat_ubi_usar_red)) { _, _ -> buscarUbicacion(true) }
+        }
+        dialogoUbicacion = buscando.show()
+        peticionUbicacion = Ubicacion.pedir(this, conRed) { punto ->
+            peticionUbicacion = null
+            runCatching { dialogoUbicacion?.dismiss() }
+            dialogoUbicacion = null
+            if (isFinishing || isDestroyed) return@pedir
+            if (punto == null) {
+                val sinPunto = AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.x39_chat_adj_ubicacion))
+                    .setMessage(getString(if (conRed) R.string.x39_chat_ubi_sin_posicion else R.string.x39_chat_ubi_sin_senal))
+                    .setNegativeButton(getString(R.string.x39_entendido), null)
+                if (!conRed) {
+                    sinPunto.setPositiveButton(getString(R.string.x39_chat_ubi_usar_red)) { _, _ -> buscarUbicacion(true) }
+                }
+                sinPunto.show()
+            } else {
+                confirmarUbicacion(punto)
+            }
+        }
+    }
+
+    /** Corta la búsqueda en curso (si la hay) y suelta el GPS. */
+    private fun cortarUbicacion() {
+        peticionUbicacion?.cancelar()
+        peticionUbicacion = null
+        runCatching { dialogoUbicacion?.dismiss() }
+        dialogoUbicacion = null
+    }
+
+    /** Última puerta: las coordenadas a la vista y un «Enviar» explícito. */
+    private fun confirmarUbicacion(p: Ubicacion.Punto) {
+        val c = contacto ?: return
+        val precision = if (p.precisionM > 0) getString(R.string.x39_chat_ubi_precision, p.precisionM) else ""
+        // De dónde salió el punto, a la vista antes de enviarlo: GPS o red.
+        val origen = getString(if (p.porRed) R.string.x39_chat_ubi_origen_red else R.string.x39_chat_ubi_origen_gps)
+        val detalle = if (precision.isEmpty()) origen else "$precision · $origen"
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.x39_chat_ubi_confirmar_titulo))
+            .setMessage(getString(R.string.x39_chat_ubi_confirmar_texto, c.nombre, Ubicacion.coordenadas(p), detalle))
+            .setPositiveButton(getString(R.string.x39_enviar)) { _, _ ->
+                // Viaja como cualquier mensaje: cerrado a la clave del contacto y con su reloj de borrado.
+                Mensajes.enviar(bh, Ubicacion.aTexto(p))
+            }
+            .setNegativeButton(getString(R.string.x39_cancelar), null)
+            .show()
+    }
+
+    /**
+     * Una ubicación, enviada o recibida: las coordenadas y un botón para abrirlas en la
+     * app de mapas del móvil. Aquí no se pinta ningún mapa: pedirle las imágenes a un
+     * servidor sería decirle dónde está el punto.
+     */
+    private fun tarjetaUbicacion(p: Ubicacion.Punto): View {
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                (resources.displayMetrics.widthPixels * 0.62f).toInt(),
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            )
+        }
+        col.addView(TextView(this).apply {
+            text = getString(R.string.x39_chat_ubi_titulo); textSize = 15f; setTextColor(claro)
+            setTypeface(typeface, Typeface.BOLD)
+        })
+        col.addView(TextView(this).apply {
+            text = Ubicacion.coordenadas(p); textSize = 14f; setTextColor(claro)
+            typeface = Typeface.MONOSPACE
+            setPadding(0, dp(4), 0, 0)
+        })
+        if (p.precisionM > 0) {
+            col.addView(TextView(this).apply {
+                text = getString(R.string.x39_chat_ubi_precision, p.precisionM)
+                textSize = 11f; setTextColor(tenue)
+                setPadding(0, dp(2), 0, 0)
+            })
+        }
+        col.addView(TextView(this).apply {
+            text = getString(R.string.x39_chat_ubi_abrir_mapa); textSize = 13f; setTextColor(claro)
+            setTypeface(typeface, Typeface.BOLD)
+            background = pill(sup2, 12, linea)
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(10) }
+            isClickable = true
+            setOnClickListener {
+                try {
+                    startActivity(Ubicacion.intentMapa(p))
+                } catch (e: Exception) {
+                    toast(getString(R.string.x39_chat_ubi_sin_mapas))
+                }
+            }
+        })
+        return col
     }
 
     /**
@@ -626,10 +796,13 @@ class X39ChatActivity : AppCompatActivity(), Mensajes.Oyente {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
+        val punto = if (m.adjunto.isEmpty()) Ubicacion.deTexto(m.texto) else null
         if (m.adjunto.isNotEmpty() && m.adjClase == "FOTO" && Adjuntos.completo(m.adjunto)) {
             cuerpo.addView(miniaturaFoto(m))
         } else if (m.adjunto.isNotEmpty()) {
             cuerpo.addView(fichero(m))
+        } else if (punto != null) {
+            cuerpo.addView(tarjetaUbicacion(punto))
         } else {
             cuerpo.addView(TextView(this).apply {
                 text = m.texto; textSize = 16f; setTextColor(claro)

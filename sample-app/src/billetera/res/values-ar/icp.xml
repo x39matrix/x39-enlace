@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- تبويب المحفظة -->
+    <string name="x39_btc_abrir">فتح محفظة Bitcoin</string>
+    <string name="x39_icp_seccion">محفظة ICP</string>
+    <string name="x39_icp_ruta">▲ كلماتك الـ12 نفسها · شبكة Internet Computer</string>
+    <string name="x39_icp_abrir">فتح محفظة ICP</string>
+
+    <!-- شاشة محفظة ICP -->
+    <string name="x39_icp_titulo">محفظة ICP</string>
+    <string name="x39_icp_explica">عنوانك في ICP يُشتق من الكلمات الـ12 نفسها التي تُشتق منها محفظة Bitcoin. لحسابه يجب فتح قفل البذرة. لا يُحفظ شيء: يُعاد حسابه في كل مرة تفتح هذه الشاشة.</string>
+    <string name="x39_icp_desbloquear">فتح القفل</string>
+    <string name="x39_icp_sin_billetera">أنشئ محفظة Bitcoin أو استعدها أولاً: عنوانك في ICP يُشتق أيضاً من كلماتها الـ12.</string>
+    <string name="x39_icp_ir_a_bitcoin">الذهاب إلى محفظة Bitcoin</string>
+    <string name="x39_icp_auth_titulo">محفظة ICP</string>
+    <string name="x39_icp_auth_sub">افتح قفل البذرة لحساب عنوانك في ICP</string>
+    <string name="x39_icp_sin_biblioteca">هذه النسخة لا تتضمن وحدة ICP.</string>
+    <string name="x39_icp_fallo_derivar">تعذّر حساب عنوان ICP.</string>
+
+    <string name="x39_icp_saldo_vacio">— ICP</string>
+    <string name="x39_icp_saldo_valor">%1$s ICP</string>
+    <string name="x39_icp_saldo_sin_consultar">لم يُستعلم بعد. لا يُطلب الرصيد من الشبكة إلا عندما تطلبه أنت.</string>
+    <string name="x39_icp_consultar">الاستعلام عن الرصيد</string>
+    <string name="x39_icp_consultando">جارٍ الاستعلام من شبكة ICP…</string>
+    <string name="x39_icp_saldo_ok">تم الاستعلام: %1$s. الرد موقَّع من عقدة في ICP وتم التحقق منه على هذا الهاتف؛ ولا يحمل شهادة إجماع.</string>
+    <string name="x39_icp_saldo_fallo">لا يوجد رصيد مُتحقَّق منه. %1$s</string>
+    <string name="x39_icp_motivo_red">تعذّر الاتصال بشبكة ICP.</string>
+    <string name="x39_icp_motivo_tiempo">لم تُجب شبكة ICP في الوقت المحدد.</string>
+    <string name="x39_icp_motivo_autenticacion">تعذّر التحقق من الرد، أو رفضت الشبكة الاستعلام.</string>
+    <string name="x39_icp_motivo_interno">خلل داخلي في وحدة ICP.</string>
+
+    <string name="x39_icp_recibir">استلام ICP</string>
+    <string name="x39_icp_cuenta">الحساب (account identifier)</string>
+    <string name="x39_icp_cuenta_para">للسحب من منصة تداول. وهو الموجود في رمز QR.</string>
+    <string name="x39_icp_principal">Principal</string>
+    <string name="x39_icp_principal_para">للاستلام من محفظة ICP أخرى.</string>
+    <string name="x39_icp_copiar">نسخ</string>
+    <string name="x39_icp_copiado">تم النسخ</string>
+
+    <string name="x39_icp_aviso_pruebas">محفظة تجريبية: كلماتها الـ12 خاصة بالمختبر، لكن أي ICP يصل إلى هذا العنوان حقيقي. لا ترسل إلى هنا إلا مبالغ ضئيلة.</string>
+    <string name="x39_icp_nota_enviar">الإرسال ميزة جديدة. قبل نقل مبالغ أكبر، جرّب أولاً بمبلغ صغير وتأكد من وصوله.</string>
+    <string name="x39_icp_nota_semilla">العنوانان يؤديان إلى الحساب نفسه. يُشتقان من كلماتك الـ12 عبر المسار القياسي لـ ICP ‏(m/44\'/223\'/0\'/0/0) ويُستعادان بها.</string>
+    <string name="x39_icp_nota_red">الاستعلامات وعمليات الإرسال تذهب من هاتفك إلى icp-api.io خارج نفق X39، إلا إذا ضبطته على «كل حركة البيانات». تلك الشبكة ترى عنوان IP الخاص بك والحساب الذي تستخدمه.</string>
+
+    <!-- إرسال ICP -->
+    <string name="x39_icp_enviar">إرسال ICP</string>
+    <string name="x39_icp_env_titulo">إرسال ICP</string>
+    <string name="x39_icp_env_destino">حساب الوجهة أو الـ Principal</string>
+    <string name="x39_icp_env_importe">المبلغ بعملة ICP (مثلاً 0.5)</string>
+    <string name="x39_icp_env_ayuda">يمكن أن تكون الوجهة حساباً (64 حرفاً؛ وهو ما تعطيه منصات التداول) أو Principal. الصقه ولا تكتبه يدوياً. عند الضغط على «مراجعة» يُستعلم عن رصيدك وعن الرسوم من شبكة ICP.</string>
+    <string name="x39_icp_env_revisar">مراجعة</string>
+    <string name="x39_icp_env_faltan">هناك بيانات ناقصة.</string>
+    <string name="x39_icp_env_mismo">هذه الوجهة هي حسابك أنت.</string>
+    <string name="x39_icp_env_consultando">جارٍ الاستعلام عن رصيدك وعن الرسوم من شبكة ICP…</string>
+    <string name="x39_icp_env_fallo_consulta">تعذّر الاستعلام عن الرصيد. %1$s</string>
+    <string name="x39_icp_env_datos_raros">أعادت الشبكة رصيداً أو رسوماً غير معقولة. لن تُستكمل العملية.</string>
+    <string name="x39_icp_env_sin_fondos">الرصيد غير كافٍ. لديك %1$s ICP والشبكة تتقاضى رسوماً قدرها %2$s ICP عن كل إرسال.</string>
+    <string name="x39_icp_env_m_destino">هذه الوجهة ليست حساباً ولا Principal في ICP.</string>
+    <string name="x39_icp_env_m_destino_suma">في الوجهة حرف خاطئ: المجموع الاختباري غير مطابق. انسخها من جديد.</string>
+    <string name="x39_icp_env_m_destino_prohibido">لا يمكن الإرسال إلى هذه الوجهة: ما يصل إليها لا يملكه أحد.</string>
+    <string name="x39_icp_env_m_importe">المبلغ غير صالح. استخدم الأرقام فقط، مع فاصلة أو نقطة، وبثماني خانات عشرية على الأكثر.</string>
+    <string name="x39_icp_env_m_importe_cero">يجب أن يكون المبلغ أكبر من صفر.</string>
+
+    <string name="x39_icp_env_revisa">راجع قبل التوقيع</string>
+    <string name="x39_icp_env_destino_titulo">حساب الوجهة</string>
+    <string name="x39_icp_env_destino_principal">هو حساب الـ Principal %1$s</string>
+    <string name="x39_icp_env_importe_linea">المبلغ: %1$s ICP</string>
+    <string name="x39_icp_env_comision_linea">رسوم الشبكة: %1$s ICP</string>
+    <string name="x39_icp_env_total_linea">يخرج من حسابك: %1$s ICP</string>
+    <string name="x39_icp_env_queda_linea">سيتبقى لديك %1$s ICP</string>
+    <string name="x39_icp_env_irreversible">إرسال ICP لا يمكن التراجع عنه. قارن حساب الوجهة بالأصل مجموعةً مجموعة.</string>
+    <string name="x39_icp_env_recomprueba">بعد التوقيع وقبل الإرسال، يتحقق التطبيق من أن ما وُقِّع هو هذا بالضبط.</string>
+    <string name="x39_icp_env_firmar">توقيع وإرسال</string>
+    <string name="x39_icp_env_corregir">تعديل</string>
+    <string name="x39_icp_env_auth_titulo">توقيع إرسال ICP</string>
+    <string name="x39_icp_env_auth_sub">%1$s ICP إلى %2$s…</string>
+
+    <string name="x39_icp_env_enviando">جارٍ الإرسال</string>
+    <string name="x39_icp_env_enviando_texto">تم التوقيع. جارٍ الإرسال إلى شبكة ICP وانتظار تأكيدها. يستغرق ذلك عادةً بضع ثوانٍ، وفي حالات نادرة حتى أربع دقائق. لا تغلق التطبيق.</string>
+    <string name="x39_icp_env_espera">انتظر حتى تنتهي العملية.</string>
+    <string name="x39_icp_env_hecho">تم الإرسال</string>
+    <string name="x39_icp_env_hecho_texto">تم إرسال %1$s ICP. الكتلة %2$s في سجل ICP، مؤكَّدة بشهادة من الشبكة.</string>
+    <string name="x39_icp_env_duplicado_texto">هذا الإرسال كان قد تم من قبل: الكتلة %1$s في سجل ICP. لم يُدفع مرتين.</string>
+    <string name="x39_icp_env_volver">رجوع</string>
+
+    <string name="x39_icp_env_no_enviado">لم يتم الإرسال</string>
+    <string name="x39_icp_env_r_fondos">الرصيد غير كافٍ: تقول الشبكة إن لديك %1$s ICP.</string>
+    <string name="x39_icp_env_r_comision">تغيّرت رسوم الشبكة: أصبحت الآن %1$s ICP. راجع الإرسال من جديد.</string>
+    <string name="x39_icp_env_r_antiguo">المراجعة قديمة جداً. راجع الإرسال من جديد.</string>
+    <string name="x39_icp_env_r_futuro">ساعة الهاتف متقدمة. اضبط الوقت ثم راجع الإرسال من جديد.</string>
+    <string name="x39_icp_env_r_sin_conexion">لا يوجد اتصال بشبكة ICP. لم يخرج شيء من الهاتف.</string>
+    <string name="x39_icp_env_r_ledger">رفضه سجل ICP. %1$s</string>
+    <string name="x39_icp_env_r_firma">تعذّر التوقيع (%1$s). لم يخرج شيء من الهاتف.</string>
+    <string name="x39_icp_env_r_revision">ما وُقِّع لا يطابق ما تمت مراجعته (%1$s). لم يُرسل شيء.</string>
+    <string name="x39_icp_env_r_interno">خلل داخلي في وحدة ICP. لم يُرسل شيء.</string>
+
+    <string name="x39_icp_env_sin_confirmar">غير مؤكَّد</string>
+    <string name="x39_icp_env_sin_confirmar_texto">تعذّر تأكيد ما إذا كان الإرسال قد تم: %1$s. ربما تم وربما لم يتم.</string>
+    <string name="x39_icp_env_d_red">انقطع الاتصال</string>
+    <string name="x39_icp_env_d_tiempo">لم تُجب الشبكة في الوقت المحدد</string>
+    <string name="x39_icp_env_d_peticion">لم تقبل الشبكة الطلب (تأكد من أن ساعة الهاتف مضبوطة)</string>
+    <string name="x39_icp_env_d_otro">ردّ غير مؤكَّد (%1$s)</string>
+    <string name="x39_icp_env_que_hacer">للتأكد، اضغط «إعادة محاولة هذا الإرسال نفسه»: إذا كان قد تم، فستتعرف عليه الشبكة ولن يُدفع مرتين. لا تُجرِ إرسالاً جديداً إلى هذه الوجهة قبل الاستعلام عن رصيدك.</string>
+    <string name="x39_icp_env_reintentar">إعادة محاولة هذا الإرسال نفسه</string>
+    <string name="x39_icp_env_pendiente">هناك إرسال غير مؤكَّد: %1$s ICP إلى %2$s…</string>
+    <string name="x39_icp_env_en_curso">هناك إرسال جارٍ: %1$s ICP إلى %2$s… انتظر حتى ينتهي.</string>
+    <string name="x39_icp_env_actualizar">تحديث</string>
+</resources>
