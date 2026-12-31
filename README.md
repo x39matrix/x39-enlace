@@ -8,18 +8,18 @@ En la tienda aparece todavía como «x39 Comunicaciones»; el nombre X39 Enlace 
 
 ## Ediciones publicadas
 
-La edición 47 se distribuye desde el repositorio F-Droid propio `https://fdroid.x39matrix.org/app/fdroid/repo` (huella del índice y del certificado de firma, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix). La edición 46 sigue disponible en el mismo repositorio. La edición 45 se retiró de la tienda el 24/12/2026 y ya no se distribuye; sigue en la tabla como referencia para quien la tenga instalada.
+La edición 47 se distribuye desde el repositorio F-Droid propio `https://fdroid.x39matrix.org/app/fdroid/repo` (huella del índice y del certificado de firma, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix). Las ediciones 46 (retirada el 31/12/2026) y 45 (retirada el 24/12/2026) ya no se distribuyen; siguen en la tabla como referencia para quien las tenga instaladas.
 
 | Paquete | Nombre en tienda | Versión | Qué incluye | SHA-256 del APK |
 |---|---|---|---|---|
 | `org.x39matrix.llamadas` | x39 Comunicaciones | 1.0.9 (47) | llamadas, vídeo y mensajes cifrados, túnel, billeteras de Bitcoin y de ICP, enviar ubicación en el chat; sin módulos de minería | `41a2a4e92b482931c51617099fdb3fef0bf7e58908f80ddca81c8aeb239f8fcf` |
-| `org.x39matrix.llamadas` | x39 Comunicaciones (edición anterior) | 1.0.8 (46) | llamadas, vídeo y mensajes cifrados, túnel, billetera Bitcoin; sin módulos de minería | `34f382f7a5b0d0645281502afd6e9c30af74cf72e84943bb409bc74369ba6225` |
+| `org.x39matrix.llamadas` | x39 Comunicaciones (retirada el 31/12/2026) | 1.0.8 (46) | llamadas, vídeo y mensajes cifrados, túnel, billetera Bitcoin; sin módulos de minería | `34f382f7a5b0d0645281502afd6e9c30af74cf72e84943bb409bc74369ba6225` |
 | `org.x39matrix.llamadas.escritorio` | x39 (retirada el 24/12/2026) | 1.0.8-x39 (45) | lo anterior más telemetría de solo lectura del nodo Bitcoin y del pool propios | `02927c51c88a7a94fdd19338459fa916c3f4dd6a01139788a5ced080da8b1b26` |
 
 Pruebas de existencia de cada APK, todas verificadas contra nuestro propio nodo Bitcoin Core:
 
 - 47: OpenTimestamps, sello pedido el 31/12/2026, `.ots` junto al APK en el repositorio F-Droid; el bloque de Bitcoin se anotará aquí cuando quede anclado.
-- 46: OpenTimestamps, primer bloque 975174 (09/11/2026), `.ots` junto al APK en el repositorio F-Droid.
+- 46 (retirada de la tienda el 31/12/2026): OpenTimestamps, primer bloque 975174 (09/11/2026). La prueba ya no se publica junto a la tienda; se conserva archivada.
 - 45 (retirada de la tienda el 24/12/2026): OpenTimestamps por dos vías: el hash figura en `SHA256SUMS.txt`, sellado el 07/11/2026 (primer bloque 974899), y prueba directa del APK sellada el 09/11/2026 (bloque 975211). Estas pruebas ya no se publican junto a la tienda; se conservan archivadas.
 - Biblioteca nativa de la billetera Bitcoin en los APK 46 y 47 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
 - Bibliotecas nativas nuevas en el APK 47 (SHA-256): `libx39icp.so` `9e7e717617340719ff08053414f19a7da1ba51cfe37712cf9999a4d919b090e8`, `libx39icpllave.so` `34cdb642cb3ab8a09674f7fe8cc01093b99f4a40c18b309572d3cc06443b3af4`, `libx39hub.so` `c09e3d7ee8a454f9bca97f8034c6de1ca8c52c87a2990b8deb892bb985034fce`. Están en este repositorio ya compiladas (`sample-app/src/billetera/jniLibs/`); su código fuente en Rust todavía no es público.
@@ -88,18 +88,18 @@ In the store it still appears as "x39 Comunicaciones"; the name X39 Enlace arriv
 
 ## Published editions
 
-Edition 47 is distributed from our own F-Droid repository `https://fdroid.x39matrix.org/app/fdroid/repo` (index and signing-certificate fingerprint, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix). Edition 46 remains available in the same repository. Edition 45 was withdrawn from the store on 2026-12-24 and is no longer distributed; it stays in the table as a reference for anyone who has it installed.
+Edition 47 is distributed from our own F-Droid repository `https://fdroid.x39matrix.org/app/fdroid/repo` (index and signing-certificate fingerprint, SHA-256: `8d46f850509ebfd4778156195c14bb69719dd09f799a4fb661b940e7e2b22fbe`, CN=x39matrix). Editions 46 (withdrawn on 2026-12-31) and 45 (withdrawn on 2026-12-24) are no longer distributed; they stay in the table as a reference for anyone who has them installed.
 
 | Package | Store name | Version | Contents | APK SHA-256 |
 |---|---|---|---|---|
 | `org.x39matrix.llamadas` | x39 Comunicaciones | 1.0.9 (47) | encrypted calls, video and messaging, tunnel, Bitcoin and ICP wallets, send location in chat; no mining modules | `41a2a4e92b482931c51617099fdb3fef0bf7e58908f80ddca81c8aeb239f8fcf` |
-| `org.x39matrix.llamadas` | x39 Comunicaciones (previous edition) | 1.0.8 (46) | encrypted calls, video and messaging, tunnel, Bitcoin wallet; no mining modules | `34f382f7a5b0d0645281502afd6e9c30af74cf72e84943bb409bc74369ba6225` |
+| `org.x39matrix.llamadas` | x39 Comunicaciones (withdrawn 2026-12-31) | 1.0.8 (46) | encrypted calls, video and messaging, tunnel, Bitcoin wallet; no mining modules | `34f382f7a5b0d0645281502afd6e9c30af74cf72e84943bb409bc74369ba6225` |
 | `org.x39matrix.llamadas.escritorio` | x39 (withdrawn 2026-12-24) | 1.0.8-x39 (45) | the above plus read-only telemetry of our own Bitcoin node and pool | `02927c51c88a7a94fdd19338459fa916c3f4dd6a01139788a5ced080da8b1b26` |
 
 Proofs of existence for each APK, all verified against our own Bitcoin Core node:
 
 - 47: OpenTimestamps, stamp requested on 2026-12-31, `.ots` next to the APK in the F-Droid repository; the Bitcoin block will be noted here once it is anchored.
-- 46: OpenTimestamps, first block 975174 (2026-11-09), `.ots` next to the APK in the F-Droid repository.
+- 46 (withdrawn from the store on 2026-12-31): OpenTimestamps, first block 975174 (2026-11-09). The proof is no longer published alongside the store; it is kept archived.
 - 45 (withdrawn from the store on 2026-12-24): OpenTimestamps in two ways: the hash is listed in `SHA256SUMS.txt` stamped 2026-11-07 (first block 974899), and a direct proof of the APK stamped 2026-11-09 (block 975211). These proofs are no longer published alongside the store; they are kept archived.
 - Native Bitcoin wallet library in APKs 46 and 47 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
 - New native libraries in APK 47 (SHA-256): `libx39icp.so` `9e7e717617340719ff08053414f19a7da1ba51cfe37712cf9999a4d919b090e8`, `libx39icpllave.so` `34cdb642cb3ab8a09674f7fe8cc01093b99f4a40c18b309572d3cc06443b3af4`, `libx39hub.so` `c09e3d7ee8a454f9bca97f8034c6de1ca8c52c87a2990b8deb892bb985034fce`. They are in this repository as prebuilt binaries (`sample-app/src/billetera/jniLibs/`); their Rust source code is not public yet.
