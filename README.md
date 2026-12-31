@@ -18,7 +18,7 @@ La edición 47 se distribuye desde el repositorio F-Droid propio `https://fdroid
 
 Pruebas de existencia de cada APK, todas verificadas contra nuestro propio nodo Bitcoin Core:
 
-- 47: OpenTimestamps, sello pedido el 31/12/2026, `.ots` junto al APK en el repositorio F-Droid; el bloque de Bitcoin se anotará aquí cuando quede anclado.
+- 47: OpenTimestamps, primer bloque 982430 (31/12/2026), `.ots` junto al APK en el repositorio F-Droid.
 - 46 (retirada de la tienda el 31/12/2026): OpenTimestamps, primer bloque 975174 (09/11/2026). La prueba ya no se publica junto a la tienda; se conserva archivada.
 - 45 (retirada de la tienda el 24/12/2026): OpenTimestamps por dos vías: el hash figura en `SHA256SUMS.txt`, sellado el 07/11/2026 (primer bloque 974899), y prueba directa del APK sellada el 09/11/2026 (bloque 975211). Estas pruebas ya no se publican junto a la tienda; se conservan archivadas.
 - Biblioteca nativa de la billetera Bitcoin en los APK 46 y 47 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
@@ -98,7 +98,7 @@ Edition 47 is distributed from our own F-Droid repository `https://fdroid.x39mat
 
 Proofs of existence for each APK, all verified against our own Bitcoin Core node:
 
-- 47: OpenTimestamps, stamp requested on 2026-12-31, `.ots` next to the APK in the F-Droid repository; the Bitcoin block will be noted here once it is anchored.
+- 47: OpenTimestamps, first block 982430 (2026-12-31), `.ots` next to the APK in the F-Droid repository.
 - 46 (withdrawn from the store on 2026-12-31): OpenTimestamps, first block 975174 (2026-11-09). The proof is no longer published alongside the store; it is kept archived.
 - 45 (withdrawn from the store on 2026-12-24): OpenTimestamps in two ways: the hash is listed in `SHA256SUMS.txt` stamped 2026-11-07 (first block 974899), and a direct proof of the APK stamped 2026-11-09 (block 975211). These proofs are no longer published alongside the store; they are kept archived.
 - Native Bitcoin wallet library in APKs 46 and 47 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
