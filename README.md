@@ -18,9 +18,10 @@ La edición 47 se distribuye desde el repositorio F-Droid propio `https://fdroid
 
 Pruebas de existencia de cada APK, todas verificadas contra nuestro propio nodo Bitcoin Core:
 
-- 47: OpenTimestamps, primer bloque 982430 (31/12/2026), `.ots` junto al APK en el repositorio F-Droid.
+- 47: OpenTimestamps, primer bloque 982430 (31/12/2026), `.ots` junto al APK en el repositorio F-Droid. Sello de tiempo cualificado (RFC 3161, ANF AC Qualified TSA, servicio cualificado conforme al Reglamento eIDAS de la UE) emitido el 01/01/2027, serie `0xC06323EB0829EB89354E288EDBB169`.
 - 46 (retirada de la tienda el 31/12/2026): OpenTimestamps, primer bloque 975174 (09/11/2026). La prueba ya no se publica junto a la tienda; se conserva archivada.
 - 45 (retirada de la tienda el 24/12/2026): OpenTimestamps por dos vías: el hash figura en `SHA256SUMS.txt`, sellado el 07/11/2026 (primer bloque 974899), y prueba directa del APK sellada el 09/11/2026 (bloque 975211). Estas pruebas ya no se publican junto a la tienda; se conservan archivadas.
+- El `.tsr`, la cadena de certificados y el acta del sello cualificado de la 47 están en `https://fdroid.x39matrix.org/app/fdroid/sellos/`.
 - Biblioteca nativa de la billetera Bitcoin en los APK 46 y 47 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
 - Bibliotecas nativas nuevas en el APK 47 (SHA-256): `libx39icp.so` `9e7e717617340719ff08053414f19a7da1ba51cfe37712cf9999a4d919b090e8`, `libx39icpllave.so` `34cdb642cb3ab8a09674f7fe8cc01093b99f4a40c18b309572d3cc06443b3af4`, `libx39hub.so` `c09e3d7ee8a454f9bca97f8034c6de1ca8c52c87a2990b8deb892bb985034fce`. Están en este repositorio ya compiladas (`sample-app/src/billetera/jniLibs/`); su código fuente en Rust todavía no es público.
 - Procedencia del APK 47: sabor `general` (`assembleGeneralRelease`), compilado desde el commit «Edición 47 (1.0.9): billetera de ICP, enviar ubicación en el chat y módulo del HUB» de este repositorio.
@@ -32,9 +33,11 @@ Pruebas de existencia de cada APK, todas verificadas contra nuestro propio nodo 
 sha256sum org.x39matrix.llamadas_47.apk                 # debe coincidir con la tabla
 apksigner verify --print-certs org.x39matrix.llamadas_47.apk   # CN=x39matrix, SHA-256 8d46f850…
 ots verify org.x39matrix.llamadas_47.apk.ots            # con un nodo Bitcoin propio, sin terceros
+openssl ts -verify -data org.x39matrix.llamadas_47.apk -in org.x39matrix.llamadas_47.apk.tsr \
+  -CAfile anf_root.pem -untrusted org.x39matrix.llamadas_47.apk.cadena.pem
 ```
 
-Una huella correcta prueba que el fichero es el publicado; la firma, que lo firmó la clave de x39; el sello, que existía en esa fecha. Ninguna de las tres prueba que el software sea seguro: eso solo lo da una auditoría independiente, que todavía no se ha hecho.
+Una huella correcta prueba que el fichero es el publicado; la firma, que lo firmó la clave de x39; los sellos, que existía en esa fecha. Ninguna de las tres prueba que el software sea seguro: eso solo lo da una auditoría independiente, que todavía no se ha hecho.
 
 ## Qué hay en este repositorio
 
@@ -98,9 +101,10 @@ Edition 47 is distributed from our own F-Droid repository `https://fdroid.x39mat
 
 Proofs of existence for each APK, all verified against our own Bitcoin Core node:
 
-- 47: OpenTimestamps, first block 982430 (2026-12-31), `.ots` next to the APK in the F-Droid repository.
+- 47: OpenTimestamps, first block 982430 (2026-12-31), `.ots` next to the APK in the F-Droid repository. Qualified time stamp (RFC 3161, ANF AC Qualified TSA, qualified service under the EU eIDAS Regulation) issued 2027-01-01, serial `0xC06323EB0829EB89354E288EDBB169`.
 - 46 (withdrawn from the store on 2026-12-31): OpenTimestamps, first block 975174 (2026-11-09). The proof is no longer published alongside the store; it is kept archived.
 - 45 (withdrawn from the store on 2026-12-24): OpenTimestamps in two ways: the hash is listed in `SHA256SUMS.txt` stamped 2026-11-07 (first block 974899), and a direct proof of the APK stamped 2026-11-09 (block 975211). These proofs are no longer published alongside the store; they are kept archived.
+- The `.tsr` file, certificate chain and record of the qualified stamp of edition 47 are at `https://fdroid.x39matrix.org/app/fdroid/sellos/`.
 - Native Bitcoin wallet library in APKs 46 and 47 (`libx39wallet.so`, SHA-256): `244eaa581adbaa822f724c44f5922c627fb96a1488ceca4eaf4580f26bff5a43`.
 - New native libraries in APK 47 (SHA-256): `libx39icp.so` `9e7e717617340719ff08053414f19a7da1ba51cfe37712cf9999a4d919b090e8`, `libx39icpllave.so` `34cdb642cb3ab8a09674f7fe8cc01093b99f4a40c18b309572d3cc06443b3af4`, `libx39hub.so` `c09e3d7ee8a454f9bca97f8034c6de1ca8c52c87a2990b8deb892bb985034fce`. They are in this repository as prebuilt binaries (`sample-app/src/billetera/jniLibs/`); their Rust source code is not public yet.
 - Provenance of APK 47: `general` flavor (`assembleGeneralRelease`), built from the commit "Edición 47 (1.0.9): billetera de ICP, enviar ubicación en el chat y módulo del HUB" of this repository.
@@ -112,9 +116,11 @@ Proofs of existence for each APK, all verified against our own Bitcoin Core node
 sha256sum org.x39matrix.llamadas_47.apk                 # must match the table
 apksigner verify --print-certs org.x39matrix.llamadas_47.apk   # CN=x39matrix, SHA-256 8d46f850…
 ots verify org.x39matrix.llamadas_47.apk.ots            # against your own Bitcoin node, no third parties
+openssl ts -verify -data org.x39matrix.llamadas_47.apk -in org.x39matrix.llamadas_47.apk.tsr \
+  -CAfile anf_root.pem -untrusted org.x39matrix.llamadas_47.apk.cadena.pem
 ```
 
-A matching hash proves the file is the published one; the signature, that x39's key signed it; the stamp, that it existed on that date. None of the three proves the software is secure: only an independent audit does, and it has not happened yet.
+A matching hash proves the file is the published one; the signature, that x39's key signed it; the stamps, that it existed on that date. None of the three proves the software is secure: only an independent audit does, and it has not happened yet.
 
 ## What is in this repository
 
